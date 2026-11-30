@@ -915,7 +915,7 @@
         }
       }
 
-      /* ---------- New tools: generator / quiz / learn / contest / collection / plan ---------- */
+      /* ---------- New tools: generator / learn / contest / collection / plan ---------- */
       .sec-head {
         display: flex; align-items: center; gap: 13px;
         background: #0e2a3f; color: #fff; border-radius: 13px;
@@ -943,16 +943,6 @@
         padding: 18px 16px 12px; box-shadow: var(--shadow);
         display: flex; flex-direction: column; gap: 12px;
       }
-      .quiz-q { font-weight: 700; font-size: 16.5px; margin: 16px 0 8px; }
-      .quiz-opts { display: flex; flex-wrap: wrap; gap: 8px; }
-      .quiz-opt {
-        font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
-        background: var(--card); color: var(--ink); border: 1.5px solid var(--line);
-        border-radius: 999px; padding: 8px 15px; box-shadow: var(--shadow);
-      }
-      .quiz-opt[aria-pressed="true"] { background: #0e2a3f; color: #fff; border-color: #0e2a3f; }
-      .quiz-opt:active { transform: scale(.96); }
-      .quiz-msg { font-weight: 700; font-size: 16.5px; margin: 16px 0 0; }
       .plan-list { display: flex; flex-direction: column; gap: 7px; margin: 4px 0 14px; }
       .plan-row {
         display: flex; gap: 10px; align-items: center;
@@ -1055,15 +1045,6 @@
         font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 11px;
       }
       .bday-row .bday-left.soon { background: #0e2a3f; }
-
-      /* ---------- Caption matching game (Batch B) ---------- */
-      .game-score { font-weight: 700; font-size: 16.5px; margin: 2px 0 4px; color: var(--ink); }
-      .game-score .game-best { color: var(--ink-soft); font-weight: 600; font-size: 14.5px; }
-      .game-cap { font-size: 21px; font-weight: 600; text-align: center; line-height: 1.65; margin: 10px 0 18px; }
-      .game-opts { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
-      .quiz-opt.game-right { background: #1f8a70; border-color: #1f8a70; color: #fff; }
-      .quiz-opt.game-wrong { background: #c0392b; border-color: #c0392b; color: #fff; }
-      .quiz-opt[disabled] { opacity: .85; cursor: default; }
 
       /* ---------- Caption book (Batch B) ---------- */
       .book-count { margin: 0 0 12px; }
@@ -1330,7 +1311,7 @@
 
       <div class="zone-divider" data-i18n-skip>
         <h2 class="zone-h">আরও টুলস ও মজার ফিচার</h2>
-        <p class="zone-sub">নিজের নামে ক্যাপশন সাজানো, ক্যাপশন জেনারেটর, কুইজ, প্রতিযোগিতা, ইংলিশ শেখা আর স্ট্যাটাস মেকার — সব টুলস এখানে, একের পর এক।</p>
+        <p class="zone-sub">নিজের নামে ক্যাপশন সাজানো, ক্যাপশন জেনারেটর, প্রতিযোগিতা, ইংলিশ শেখা আর স্ট্যাটাস মেকার — সব টুলস এখানে, একের পর এক।</p>
       </div>
 
       <section class="season-box" id="new-section" hidden aria-labelledby="new-h">
@@ -1404,23 +1385,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
           <span>এই ক্যাপশনটি শুধু আপনার নিজের ব্যবহারের জন্য — সাইটে প্রকাশ হবে শুধু অ্যাডমিন অনুমোদন দিলে। সাইটে প্রকাশ করতে চাইলে প্রতিটা তৈরি ক্যাপশনের "প্রকাশের জন্য পাঠান" বোতাম চাপুন — ক্যাপশনটি উপরের "ক্যাপশন পাঠান" ফর্মে বসে যাবে।</span>
         </p>
-      </section>
-
-      <section class="composer" id="quiz-section" aria-labelledby="quiz-h">
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true">🎯</span>
-          <div>
-            <h2 id="quiz-h">ক্যাপশন কুইজ</h2>
-            <p>৪টা ছোট প্রশ্নের উত্তর দিন — আপনার মুড অনুযায়ী মানানসই ক্যাপশন সাজেস্ট করা হবে।</p>
-          </div>
-        </div>
-        <div id="quiz-body"></div>
-        <div class="card-actions" style="justify-content: flex-start; padding-top: 16px;">
-          <button class="btn-download" type="button" id="quiz-go">ফলাফল দেখুন</button>
-          <button class="act" type="button" id="quiz-reset">আবার শুরু করুন</button>
-        </div>
-        <p class="quiz-msg" id="quiz-msg" hidden></p>
-        <div class="grid" id="quiz-results" style="margin-top: 14px;"></div>
       </section>
 
       <section class="composer" id="contest-section" aria-labelledby="contest-h">
@@ -1595,22 +1559,6 @@
         <h2 class="trend-h" id="pick-h">⭐ এডমিনের পছন্দ</h2>
         <p class="trend-sub">সাইটের এডমিন নিজে বেছে দেওয়া বিশেষ ক্যাপশন — এডমিনের নিজের পছন্দের সেরাটা।</p>
         <div class="grid" id="pick-grid"></div>
-      </section>
-
-      <section class="composer" id="game-section" aria-labelledby="game-h">
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true">🎮</span>
-          <div>
-            <h2 id="game-h">ক্যাপশন মিলাও গেম</h2>
-            <p>ক্যাপশনটা কোন ক্যাটাগরির — মিলিয়ে দেখুন! ১০টা রাউন্ডে কত স্কোর করতে পারেন, দেখা যাক।</p>
-          </div>
-        </div>
-        <div class="game-score" id="game-score">স্কোর: ০</div>
-        <div id="game-body"></div>
-        <p class="quiz-msg" id="game-msg" hidden></p>
-        <div class="card-actions" style="justify-content: flex-start; padding-top: 14px;">
-          <button class="act copy" type="button" id="game-restart">🔄 আবার খেলুন</button>
-        </div>
       </section>
 
       <section class="composer" id="book-section" aria-labelledby="book-h">
@@ -7426,7 +7374,7 @@
       });
 
       /* ============================================================
-         NEW TOOLS PACK — generator, quiz, learn-English, greeting,
+         NEW TOOLS PACK — generator, learn-English, greeting,
          daily plan, search trends, my collection, monthly contest.
          Everything is built from the site's own captions only.
          Generated / suggested captions are for the visitor's own
@@ -7604,75 +7552,7 @@
       if (genAgainBtn) genAgainBtn.addEventListener("click", genGenerate);
       if (genTopicEl) genTopicEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); genGenerate(); } });
 
-      /* ---------- (2) Caption Quiz ---------- */
-      var QUIZ_QS = [
-        { q: "১. আজ মনটা কেমন?", opts: [["😄 হালকা আর মজার", "funny"], ["😢 একটু ভারী, কষ্টের", "sad"], ["🥰 রোমান্টিক মুডে", "love"], ["🤲 শান্ত, দোয়ার মেজাজে", "islamic"]] },
-        { q: "২. এখন সবচেয়ে বেশি কী করতে ইচ্ছে করছে?", opts: [["😂 হাসতে আর হাসাতে", "funny"], ["🤗 বন্ধুদের সাথে আড্ডা দিতে", "friendship"], ["🔥 নিজেকে এগিয়ে নিতে", "motivation"], ["💌 প্রিয়জনকে কিছু বলতে", "emotion"]] },
-        { q: "৩. দিনের কোন সময়টা সবচেয়ে প্রিয়?", opts: [["🌅 সকাল", "greetings"], ["🌇 বিকেল", "nature"], ["🌙 রাত", "sad"], ["🕐 যেকোনো সময়ই", "attitude"]] },
-        { q: "৪. আজকের পোস্টে কোন ভাবটা চান?", opts: [["😂 হাসির", "funny"], ["❤️ ভালোবাসার", "love"], ["😎 স্টাইল আর আত্মবিশ্বাসের", "attitude"], ["🕌 শান্তি আর দোয়ার", "islamic"]] }
-      ];
-      var quizAns = {};
-      var quizBody = document.getElementById("quiz-body");
-      function renderQuiz() {
-        if (!quizBody) return;
-        quizBody.innerHTML = "";
-        QUIZ_QS.forEach(function (item, qi) {
-          var qp = document.createElement("p");
-          qp.className = "quiz-q";
-          qp.textContent = item.q;
-          quizBody.appendChild(qp);
-          var row = document.createElement("div");
-          row.className = "quiz-opts";
-          item.opts.forEach(function (opt) {
-            var b = document.createElement("button");
-            b.type = "button";
-            b.className = "quiz-opt";
-            b.textContent = opt[0];
-            b.setAttribute("aria-pressed", quizAns[qi] === opt[1] ? "true" : "false");
-            b.addEventListener("click", function () {
-              quizAns[qi] = opt[1];
-              Array.prototype.forEach.call(row.children, function (x) { x.setAttribute("aria-pressed", "false"); });
-              b.setAttribute("aria-pressed", "true");
-            });
-            row.appendChild(b);
-          });
-          quizBody.appendChild(row);
-        });
-      }
-      renderQuiz();
-      var quizGoBtn = document.getElementById("quiz-go");
-      if (quizGoBtn) quizGoBtn.addEventListener("click", function () {
-        if (Object.keys(quizAns).length < QUIZ_QS.length) { showToast("সব প্রশ্নের উত্তর দিন"); return; }
-        var scores = {};
-        Object.keys(quizAns).forEach(function (k) { scores[quizAns[k]] = (scores[quizAns[k]] || 0) + 1; });
-        var top = null, best = -1;
-        Object.keys(scores).forEach(function (k) { if (scores[k] > best) { best = scores[k]; top = k; } });
-        var grid = document.getElementById("quiz-results");
-        var msg = document.getElementById("quiz-msg");
-        if (!grid || !catById[top]) return;
-        var picks = shuffled(capsForLang("bn").filter(function (c) { return c.c === top; })).slice(0, 3);
-        if (!picks.length) picks = shuffled(capsForLang("bn")).slice(0, 3);
-        grid.innerHTML = "";
-        picks.forEach(function (cap) {
-          var card = buildCard(cap);
-          card.id = "quiz-" + cap.id;
-          grid.appendChild(card);
-        });
-        if (msg) { msg.hidden = false; msg.textContent = "আপনার মুডের জন্য সাজেস্ট করা হলো: " + catById[top].name; }
-        if (typeof i18nRefresh === "function") i18nRefresh(grid);
-        grid.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-      var quizResetBtn = document.getElementById("quiz-reset");
-      if (quizResetBtn) quizResetBtn.addEventListener("click", function () {
-        quizAns = {};
-        renderQuiz();
-        var grid = document.getElementById("quiz-results");
-        if (grid) grid.innerHTML = "";
-        var msg = document.getElementById("quiz-msg");
-        if (msg) msg.hidden = true;
-      });
-
-      /* ---------- (3) Learn English with captions ---------- */
+      /* ---------- (2) Learn English with captions ---------- */
       var LEARN_GLOSS = {
         love: "ভালোবাসা", heart: "হৃদয় / মন", smile: "হাসি", tears: "চোখের পানি", tear: "চোখের পানি",
         friend: "বন্ধু", friends: "বন্ধুরা", life: "জীবন", dream: "স্বপ্ন", dreams: "স্বপ্নগুলো",
@@ -7769,7 +7649,7 @@
       });
       learnShow();
 
-      /* ---------- (4) Greeting by time of day (Dhaka) ---------- */
+      /* ---------- (3) Greeting by time of day (Dhaka) ---------- */
       function dhakaHour() {
         try {
           var h = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dhaka", hour: "numeric", hour12: false }).format(new Date());
@@ -7809,7 +7689,7 @@
         if (typeof i18nRefresh === "function") i18nRefresh(sec);
       })();
 
-      /* ---------- (5) Daily posting plan — আজ কী পোস্ট করবো ---------- */
+      /* ---------- (4) Daily posting plan — আজ কী পোস্ট করবো ---------- */
       (function renderPlan() {
         var listEl = document.getElementById("plan-list");
         var cardBox = document.getElementById("plan-card");
@@ -7857,7 +7737,7 @@
         }
       })();
 
-      /* ---------- (6) Search trends — real search counts (Firestore) ---------- */
+      /* ---------- (5) Search trends — real search counts (Firestore) ---------- */
       function searchHash(s) {
         var h = 0;
         for (var i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) | 0; }
@@ -7911,7 +7791,7 @@
         } catch (e) {}
       })();
 
-      /* ---------- (7) My collection — section rendering ---------- */
+      /* ---------- (6) My collection — section rendering ---------- */
       var collNameEl = document.getElementById("coll-name");
       var collGridEl = document.getElementById("coll-grid");
       var collEmptyEl = document.getElementById("coll-empty");
@@ -7952,7 +7832,7 @@
       });
       renderCollection();
 
-      /* ---------- (8) Monthly contest — public side + admin ---------- */
+      /* ---------- (7) Monthly contest — public side + admin ---------- */
       var MONTH_THEMES = ["নতুন বছরের স্বপ্ন", "ভালোবাসা", "দেশ ও স্বাধীনতা", "বৈশাখের আনন্দ", "মায়ের ভালোবাসা", "বৃষ্টির দিন", "বন্ধুত্ব", "কষ্ট ও আশা", "শরতের আকাশ", "উৎসবের আনন্দ", "শীতের সকাল", "বিজয়ের গল্প"];
       var CONTEST_CFG = { theme: "", month: "", winnerText: "", winnerName: "", winnerCat: "" };
       function contestMonthKey() { return dhakaDateKey().slice(0, 7); }
@@ -8280,7 +8160,7 @@
       paintFollowBtns();
 
       /* ============================================================
-         Batch B — seven more tools, all working from the site's own
+         Batch B — six more tools, all working from the site's own
          captions:
          1) সবচেয়ে বেশি শেয়ার — real share counts (caption_capstats
             "shares", incremented by every card share tap) ranked on
@@ -8293,8 +8173,7 @@
          4) ডার্ক মোড — manual light/dark toggle, saved on this phone.
          5) ফন্ট স্টাইল — bold / handwriting / decorative fonts for
             downloaded caption images (card images + status maker).
-         6) ক্যাপশন মিলাও গেম — match the caption to its category.
-         7) আমার ক্যাপশন বই — favourites + collection as a real PDF
+         6) আমার ক্যাপশন বই — favourites + collection as a real PDF
             book, rendered page-by-page on canvas in this browser.
          ============================================================ */
 
@@ -8596,83 +8475,7 @@
       renderBdayList();
       renderBdayReminder();
 
-      /* ---------- 6) Caption matching game ---------- */
-      var GAME = { round: 0, score: 0, total: 10, lock: false, best: 0 };
-      try { GAME.best = +(localStorage.getItem("stcap-game-best") || 0) || 0; } catch (e) {}
-      function gameScoreLine() {
-        var el = document.getElementById("game-score");
-        if (!el) return;
-        el.innerHTML = "";
-        el.appendChild(document.createTextNode("স্কোর: " + bn(GAME.score) + " · রাউন্ড: " + bn(Math.min(GAME.round + 1, GAME.total)) + "/" + bn(GAME.total)));
-        if (GAME.best > 0) {
-          var s = document.createElement("span");
-          s.className = "game-best";
-          s.textContent = " · সেরা স্কোর: " + bn(GAME.best);
-          el.appendChild(s);
-        }
-      }
-      function gameRound() {
-        var body = document.getElementById("game-body");
-        var msg = document.getElementById("game-msg");
-        if (!body) return;
-        if (GAME.round >= GAME.total) {
-          body.innerHTML = "";
-          if (GAME.score > GAME.best) {
-            GAME.best = GAME.score;
-            try { localStorage.setItem("stcap-game-best", String(GAME.best)); } catch (e) {}
-          }
-          if (msg) {
-            msg.hidden = false;
-            msg.textContent = "🎉 খেলা শেষ! আপনার স্কোর: " + bn(GAME.score) + " / " + bn(GAME.total) +
-              (GAME.score >= 8 ? " — দারুণ! ক্যাপশন চেনায় আপনি ওস্তাদ।" : GAME.score >= 5 ? " — ভালোই হয়েছে! আরেকবার খেলে আরো বাড়ান।" : " — আরেকবার খেললেই স্কোর বাড়বে!");
-          }
-          gameScoreLine();
-          return;
-        }
-        if (msg) msg.hidden = true;
-        GAME.lock = false;
-        var pool = CAPTIONS.filter(function (c) { return !!catById[c.c]; });
-        var cap = pickRand(pool);
-        var others = shuffled(CATEGORIES.filter(function (ct) { return ct.id !== cap.c; })).slice(0, 3);
-        var opts = shuffled(others.concat([catById[cap.c]]));
-        body.innerHTML = "";
-        var p = document.createElement("p");
-        p.className = "game-cap";
-        p.textContent = "“" + cap.t + "”";
-        body.appendChild(p);
-        var row = document.createElement("div");
-        row.className = "game-opts";
-        opts.forEach(function (ct) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "quiz-opt";
-          b.setAttribute("data-catid", ct.id);
-          b.textContent = (ct.icon ? ct.icon + " " : "") + ct.name;
-          b.addEventListener("click", function () {
-            if (GAME.lock) return;
-            GAME.lock = true;
-            var right = ct.id === cap.c;
-            if (right) GAME.score++;
-            Array.prototype.forEach.call(row.children, function (x) {
-              x.disabled = true;
-              if (x.getAttribute("data-catid") === cap.c) x.classList.add("game-right");
-              else if (x === b) x.classList.add("game-wrong");
-            });
-            gameScoreLine();
-            setTimeout(function () { GAME.round++; gameRound(); }, 1150);
-          });
-          row.appendChild(b);
-        });
-        body.appendChild(row);
-        gameScoreLine();
-        i18nRefresh(body);
-      }
-      function gameStart() { GAME.round = 0; GAME.score = 0; gameRound(); }
-      var gameRestartBtn = document.getElementById("game-restart");
-      if (gameRestartBtn) gameRestartBtn.addEventListener("click", gameStart);
-      gameStart();
-
-      /* ---------- 7) My caption book (PDF) ---------- */
+      /* ---------- 6) My caption book (PDF) ---------- */
       function bookCaps() {
         var seen = {}, out = [];
         function add(id) {
