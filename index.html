@@ -1261,7 +1261,7 @@
 
         <h3>এখানে যা পাবেন</h3>
         <ul>
-          <li><b>৩০৫টি ক্যাপশন:</b> বাংলা ও English — দুই ভাষাতেই। দুঃখ, ফানি, ভালোবাসা, অ্যাটিটিউড, বন্ধুত্ব, অভিমান, প্রেরণা, জন্মদিন, ইসলামিক, বায়োসহ নানা ক্যাটাগরিতে সাজানো।</li>
+          <li><b><span id="about-total">৩০৫টি</span> ক্যাপশন:</b> বাংলা ও English — দুই ভাষাতেই। দুঃখ, ফানি, ভালোবাসা, অ্যাটিটিউড, বন্ধুত্ব, অভিমান, প্রেরণা, জন্মদিন, ইসলামিক, বায়োসহ নানা ক্যাটাগরিতে সাজানো।</li>
           <li><b>এক ট্যাপে কপি:</b> পছন্দের ক্যাপশনে "কপি করুন" চাপ দিলেই কপি হয়ে যাবে — তারপর ফেসবুক বা X-এ পেস্ট করুন।</li>
           <li><b>সহজে শেয়ার:</b> প্রতিটি ক্যাপশন ফেসবুক, X ও WhatsApp-এ সরাসরি শেয়ার করা যায়, আর চাইলে ছবি হিসেবে ডাউনলোড করেও পোস্ট করা যায়।</li>
           <li><b>নিজের ক্যাপশন পাঠান:</b> নিজে লেখা ক্যাপশন "ক্যাপশন পাঠান" ফর্মে পাঠাতে পারবেন। অ্যাডমিন অনুমতি দিলেই আপনার ক্যাপশনটি সবার সামনে প্রকাশ হবে।</li>
@@ -1346,7 +1346,7 @@
         </div>
         <div class="faq-item">
           <h3><span class="faq-q" aria-hidden="true">?</span>বাংলা ক্যাপশন কোথায় পাবো?</h3>
-          <p>ST Caption BD-তে ৩০৫টি বাংলা ও English ক্যাপশন এক জায়গায় পাবেন — ১৩টি বাংলা ও ৮টি English ক্যাটাগরিতে সাজানো। পছন্দের ক্যাপশন এক ক্লিকে কপি করে ফেসবুক, ইনস্টাগ্রাম বা হোয়াটসঅ্যাপে শেয়ার করুন — সব একদম ফ্রি।</p>
+          <p>ST Caption BD-তে <span id="faq-total">৩০৫টি</span> বাংলা ও English ক্যাপশন এক জায়গায় পাবেন — <span id="faq-cats">১৩টি বাংলা ও ৮টি English</span> ক্যাটাগরিতে সাজানো। পছন্দের ক্যাপশন এক ক্লিকে কপি করে ফেসবুক, ইনস্টাগ্রাম বা হোয়াটসঅ্যাপে শেয়ার করুন — সব একদম ফ্রি।</p>
         </div>
         <div class="faq-item">
           <h3><span class="faq-q" aria-hidden="true">?</span>ফেসবুকে দেওয়ার মতো ভালো ক্যাপশন কী?</h3>
@@ -2802,7 +2802,7 @@
         i18nRefresh(resultLine);
       }
 
-      document.getElementById("stat-total").textContent = bn(ALL_CAPTIONS.length);
+      refreshCounts();
 
       /* ---------- Your name: appended to copies / shares, drawn on images ---------- */
       var nameInput = document.getElementById("user-name");
@@ -3101,8 +3101,20 @@
       }
 
       /* ---------- Counts (built-in + approved visitor captions) ---------- */
+      /* Visible counts are always the live total: built-in captions plus
+         admin-approved visitor captions from Firestore (REMOTE_CAPTIONS).
+         The hero stat, the About line and the FAQ answer all read from
+         here, so they never go stale when captions are added from the
+         admin panel — no manual number update is needed. */
       function refreshCounts() {
-        document.getElementById("stat-total").textContent = bn(CAPTIONS.length + EN_CAPTIONS.length + REMOTE_CAPTIONS.length);
+        var total = CAPTIONS.length + EN_CAPTIONS.length + REMOTE_CAPTIONS.length;
+        document.getElementById("stat-total").textContent = bn(total);
+        var aboutTotal = document.getElementById("about-total");
+        if (aboutTotal) aboutTotal.textContent = bn(total) + "টি";
+        var faqTotal = document.getElementById("faq-total");
+        if (faqTotal) faqTotal.textContent = bn(total) + "টি";
+        var faqCats = document.getElementById("faq-cats");
+        if (faqCats) faqCats.textContent = bn(CATEGORIES.length) + "টি বাংলা ও " + bn(EN_CATEGORIES.length) + "টি English";
       }
 
       /* ---------- Approved captions: live merge into the public lists ---------- */
