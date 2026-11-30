@@ -4603,23 +4603,38 @@
 
       /* ============================================================
          Caption requests — visitors ask for captions on a topic.
-         The request opens the visitor's own email app with a
-         pre-filled mail to torikul20250@gmail.com (subject
-         "ক্যাপশন রিকোয়েস্ট", body with the topic and the visitor's
-         name), so it reaches the site owner directly.
+         One submit does BOTH, in this order:
+         1) saves the request to Firestore collection
+            caption_requests (status "pending") so the admin sees it
+            on the রিকোয়েস্ট page and can approve it;
+         2) only after the save succeeds, opens the visitor's own
+            email app with a pre-filled mail to torikul20250@gmail.com
+            (subject "ক্যাপশন রিকোয়েস্ট", body with the topic and the
+            visitor's name), so it also reaches the site owner directly.
          ============================================================ */
       document.getElementById("req-send").addEventListener("click", function () {
+        var btn = this;
         var topicEl = document.getElementById("req-topic");
         var topic = topicEl.value.trim();
         var name = document.getElementById("req-name").value.trim();
         if (!topic) { showToast("আগে কোন টপিকে ক্যাপশন চাই লিখুন"); topicEl.focus(); return; }
-        var subject = "ক্যাপশন রিকোয়েস্ট";
-        var body = "টপিক: " + topic + "\n" + (name ? "নাম: " + name + "\n" : "") + "\n— ST Caption BD সাইট থেকে পাঠানো রিকোয়েস্ট";
-        window.location.href = "mailto:torikul20250@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        topicEl.value = "";
-        document.getElementById("req-name").value = "";
-        document.getElementById("req-ok").hidden = false;
-        showToast("ইমেইল অ্যাপ খুলছে — পাঠিয়ে দিন!");
+        if (!db) { showToast("এখন পাঠানো যাচ্ছে না — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন"); return; }
+        btn.disabled = true;
+        db.collection("caption_requests").add({
+          topic: topic, name: name, status: "pending", createdAt: serverTs()
+        }).then(function () {
+          var subject = "ক্যাপশন রিকোয়েস্ট";
+          var body = "টপিক: " + topic + "\n" + (name ? "নাম: " + name + "\n" : "") + "\n— ST Caption BD সাইট থেকে পাঠানো রিকোয়েস্ট";
+          window.location.href = "mailto:torikul20250@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+          btn.disabled = false;
+          topicEl.value = "";
+          document.getElementById("req-name").value = "";
+          document.getElementById("req-ok").hidden = false;
+          showToast("ইমেইল অ্যাপ খুলছে — পাঠিয়ে দিন!");
+        }, function () {
+          btn.disabled = false;
+          showToast("পাঠানো যায়নি — আবার চেষ্টা করুন");
+        });
       });
 
       var reqList = document.getElementById("req-list");
