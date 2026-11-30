@@ -805,53 +805,7 @@
       .btn-download svg { width: 19px; height: 19px; flex: none; }
       .btn-download:active { transform: scale(.96); }
 
-      /* ---------- Status video maker (animated video from a caption) ---------- */
-      .vid-divider { border: none; border-top: 1.5px dashed var(--line); margin: 24px 0 18px; }
-      .vid-h {
-        font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-weight: 700;
-        font-size: 21px; margin: 0 0 6px; color: var(--ink);
-        display: flex; align-items: center; gap: 9px;
-      }
-      .vid-h svg { width: 23px; height: 23px; flex: none; color: var(--accent); }
-      .vid-preview-wrap {
-        border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden;
-        background: #0e2a3f; max-width: 290px; margin: 6px auto 14px; box-shadow: var(--shadow);
-      }
-      .vid-preview-wrap canvas { display: block; width: 100%; height: auto; }
-      .btn-share {
-        display: inline-flex; align-items: center; gap: 8px;
-        border: none; background: #0e2a3f; color: #fff;
-        border-radius: 11px; padding: 13px 26px; font: inherit; font-weight: 700; font-size: 16.5px; cursor: pointer;
-      }
-      .btn-share svg { width: 19px; height: 19px; flex: none; }
-      .btn-share:active { transform: scale(.96); }
-      .btn-download[disabled], .btn-share[disabled] { opacity: .55; cursor: wait; }
-      /* Play-with-voice: same navy pill + red speaker badge language as the
-         caption Listen button, so it reads instantly as "plays the voice". */
-      .btn-vid-voice {
-        display: inline-flex; align-items: center; gap: 9px;
-        border: 1.5px solid #0e2a3f; background: #0e2a3f; color: #fff;
-        border-radius: 999px; padding: 9px 20px 9px 10px; font: inherit; font-weight: 700; font-size: 16px;
-        cursor: pointer; box-shadow: 0 2px 8px rgba(14, 42, 63, .28); margin: 0 auto 14px;
-      }
-      .btn-vid-voice .spk-badge {
-        width: 27px; height: 27px; border-radius: 50%; background: var(--accent); color: #fff;
-        display: inline-flex; align-items: center; justify-content: center; flex: none;
-      }
-      .btn-vid-voice .spk-badge svg { width: 15px; height: 15px; }
-      .btn-vid-voice.playing { background: var(--accent); border-color: var(--accent); }
-      .btn-vid-voice.playing .spk-badge { background: #fff; color: var(--accent); }
-      .btn-vid-voice.playing .spk-wave { animation: spkPulse 1s ease-in-out infinite; }
-      @media (prefers-reduced-motion: reduce) { .btn-vid-voice.playing .spk-wave { animation: none; } }
-      .btn-vid-voice:active { transform: scale(.96); }
-      .btn-vid-voice[disabled] { opacity: .55; cursor: wait; }
-      .vid-voice-row { text-align: center; }
-      .vid-status { font-size: 14.5px; color: var(--ink-soft); min-height: 1.5em; margin: 10px 0 0; }
-      .vid-note {
-        font-size: 13.5px; color: var(--ink-soft); line-height: 1.6;
-        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 11px;
-        padding: 10px 13px; margin-top: 12px;
-      }
+      .btn-download[disabled] { opacity: .55; cursor: wait; }
 
       /* ---------- Caption request form ---------- */
       .req-note { display: flex; gap: 9px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 14px; }
@@ -915,7 +869,7 @@
         }
       }
 
-      /* ---------- New tools: generator / learn / contest / collection / plan ---------- */
+      /* ---------- New tools: generator / collection ---------- */
       .sec-head {
         display: flex; align-items: center; gap: 13px;
         background: #0e2a3f; color: #fff; border-radius: 13px;
@@ -943,18 +897,6 @@
         padding: 18px 16px 12px; box-shadow: var(--shadow);
         display: flex; flex-direction: column; gap: 12px;
       }
-      .plan-list { display: flex; flex-direction: column; gap: 7px; margin: 4px 0 14px; }
-      .plan-row {
-        display: flex; gap: 10px; align-items: center;
-        background: var(--card); border: 1px solid var(--line); border-radius: 11px;
-        padding: 9px 13px; font-size: 15px;
-      }
-      .plan-row .plan-day { font-weight: 700; min-width: 78px; flex: none; }
-      .plan-row.today { border-color: var(--accent); background: var(--bg-soft); }
-      .plan-row .plan-tag {
-        margin-inline-start: auto; flex: none; background: var(--accent); color: #fff;
-        font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 2px 10px;
-      }
       .today-box .card { box-shadow: none; border: none; padding-left: 0; padding-right: 0; }
       .strend-box {
         margin-top: 18px; background: var(--card); border: 1.5px solid var(--line);
@@ -962,13 +904,7 @@
       }
       .strend-terms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
       .strend-terms .chip .cnt { color: var(--accent); font-weight: 700; }
-      .learn-bn { font-size: 20px; font-weight: 600; text-align: center; line-height: 1.65; margin: 4px 0 12px; }
-      .learn-en { font-size: 18px; text-align: center; line-height: 1.6; margin: 0 0 12px; white-space: pre-wrap; word-break: break-word; }
-      .word-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; padding-bottom: 12px; }
-      .word-chip { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 14px; }
-      .word-chip b { color: var(--accent); }
       .act.coll-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: rgba(200, 64, 31, .08); }
-      .contest-theme-line b { color: var(--accent); }
 
       /* ---------- Toast ---------- */
       .toast {
@@ -1031,23 +967,6 @@
       .theme-btn svg { width: 19px; height: 19px; }
       .theme-btn:active { transform: scale(.93); }
       @media (max-width: 480px) { .theme-btn { width: 34px; height: 34px; } .theme-btn svg { width: 17px; height: 17px; } }
-
-      /* ---------- Friend birthdays (Batch B) ---------- */
-      .bday-list { display: flex; flex-direction: column; gap: 8px; }
-      .bday-row {
-        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-        background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 10px 13px;
-      }
-      .bday-row .bday-name { font-weight: 700; font-size: 16.5px; }
-      .bday-row .bday-when { color: var(--ink-soft); font-size: 14.5px; }
-      .bday-row .bday-left {
-        margin-inline-start: auto; flex: none; background: var(--accent); color: #fff;
-        font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 11px;
-      }
-      .bday-row .bday-left.soon { background: #0e2a3f; }
-
-      /* ---------- Caption book (Batch B) ---------- */
-      .book-count { margin: 0 0 12px; }
 
       /* ---------- Tools zone divider (captions first, tools below) ---------- */
       .zone-divider { margin-top: 54px; border-top: 2px solid var(--line); padding-top: 26px; }
@@ -1311,7 +1230,7 @@
 
       <div class="zone-divider" data-i18n-skip>
         <h2 class="zone-h">আরও টুলস ও মজার ফিচার</h2>
-        <p class="zone-sub">নিজের নামে ক্যাপশন সাজানো, ক্যাপশন জেনারেটর, প্রতিযোগিতা, ইংলিশ শেখা আর স্ট্যাটাস মেকার — সব টুলস এখানে, একের পর এক।</p>
+        <p class="zone-sub">নিজের নামে ক্যাপশন সাজানো, ক্যাপশন জেনারেটর আর স্ট্যাটাস মেকার — সব টুলস এখানে, একের পর এক।</p>
       </div>
 
       <section class="season-box" id="new-section" hidden aria-labelledby="new-h">
@@ -1387,44 +1306,10 @@
         </p>
       </section>
 
-      <section class="composer" id="contest-section" aria-labelledby="contest-h">
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true">🏆</span>
-          <div>
-            <h2 id="contest-h">মাসিক ক্যাপশন প্রতিযোগিতা</h2>
-            <p>প্রতি মাসে একটা থিমে ক্যাপশন পাঠান — অ্যাডমিনের বাছাই করা সেরাটা হোমে "মাসের সেরা" হিসেবে নামসহ দেখাবে।</p>
-          </div>
-        </div>
-        <p class="contest-theme-line">এই মাসের থিম: <b id="contest-theme">…</b></p>
-        <p>থিমে নিজের লেখা ক্যাপশন পাঠান। জমা দেওয়া ক্যাপশন সরাসরি প্রকাশ হয় না — অ্যাডমিন সব জমা দেখে সেরাটা বাছবেন।</p>
-        <div class="field">
-          <label for="contest-text">আপনার ক্যাপশন</label>
-          <textarea id="contest-text" placeholder="থিম অনুযায়ী আপনার নিজের লেখা ক্যাপশনটি লিখুন…" aria-label="প্রতিযোগিতার ক্যাপশন"></textarea>
-        </div>
-        <div class="field">
-          <label for="contest-cat">ক্যাটাগরি</label>
-          <select id="contest-cat" aria-label="প্রতিযোগিতার ক্যাটাগরি"></select>
-        </div>
-        <div class="field">
-          <label for="contest-name">আপনার নাম</label>
-          <input id="contest-name" type="text" placeholder="যেমন: রফিকুল ইসলাম" autocomplete="name" maxlength="60" />
-        </div>
-        <div class="card-actions" style="justify-content: flex-start;">
-          <button class="act copy" type="button" id="contest-send">প্রতিযোগিতায় পাঠান</button>
-        </div>
-        <p class="submit-ok" id="contest-ok" hidden>✓ পাঠানো হয়েছে! অ্যাডমিন সেরা ক্যাপশন বাছলে হোমে "মাসের সেরা"-তে নামসহ দেখা যাবে।</p>
-      </section>
-
       <section class="week-box" id="week-section" hidden aria-labelledby="week-h">
         <h2 class="trend-h" id="week-h">🏆 সপ্তাহের সেরা ক্যাপশন</h2>
         <p class="trend-sub">এই সপ্তাহে দর্শকদের সবচেয়ে বেশি ভোট পাওয়া ক্যাপশন — পছন্দের ক্যাপশনে ❤️ ভোট দিন, সেরার তালিকায় তুলে দিন।</p>
         <div class="grid" id="week-grid"></div>
-      </section>
-
-      <section class="week-box" id="contest-winner-section" hidden aria-labelledby="contest-winner-h">
-        <h2 class="trend-h" id="contest-winner-h">🏆 মাসের সেরা ক্যাপশন</h2>
-        <p class="trend-sub" id="contest-winner-sub">মাসিক প্রতিযোগিতায় অ্যাডমিনের বাছাই করা সেরা ক্যাপশন।</p>
-        <div class="grid" id="contest-winner-grid"></div>
       </section>
 
       <section class="composer" id="collection-section" aria-labelledby="collection-h">
@@ -1448,42 +1333,6 @@
             সংগ্রহ শেয়ার করুন
           </button>
           <button class="act danger" type="button" id="coll-clear">সব মুছুন</button>
-        </div>
-      </section>
-
-      <section class="today-box" id="plan-section" aria-labelledby="plan-h">
-        <div class="today-head">
-          <h2 class="trend-h" id="plan-h">আজ কী পোস্ট করবো?</h2>
-          <span class="today-date" id="plan-today-pill"></span>
-        </div>
-        <p class="trend-sub">সপ্তাহের প্রতিদিনের জন্য সাজানো পোস্টিং প্ল্যান — আজকের দিনের মানানসই ক্যাপশনটা নিচে রেডি করে দেওয়া হলো, এক ক্লিকে কপি করে পোস্ট করুন।</p>
-        <div class="plan-list" id="plan-list"></div>
-        <div id="plan-card"></div>
-      </section>
-
-      <section class="composer" id="learn-section" aria-labelledby="learn-h">
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true">📚</span>
-          <div>
-            <h2 id="learn-h">ক্যাপশন দিয়ে ইংলিশ শিখুন</h2>
-            <p>বাংলা ক্যাপশনের পাশাপাশি English অনুবাদ আর সহজ শব্দের বাংলা অর্থ — মজা করে ইংলিশ শিখুন।</p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="learn-cap">ক্যাপশন বেছে নিন</label>
-          <select id="learn-cap" aria-label="শেখার ক্যাপশন বেছে নিন"></select>
-        </div>
-        <div class="translation" style="margin-top: 4px;">
-          <p class="learn-bn" id="learn-bn"></p>
-          <div class="trans-head">
-            <span class="trans-label">ENGLISH অনুবাদ</span>
-            <span class="trans-note" id="learn-note" hidden>অনুবাদ আনা যাচ্ছে না — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</span>
-          </div>
-          <p class="learn-en" id="learn-en">ক্যাপশন বাছলেই এখানে English অনুবাদ আসবে।</p>
-          <div class="word-chips" id="learn-words"></div>
-        </div>
-        <div class="card-actions" style="justify-content: flex-start;">
-          <button class="act copy" type="button" id="learn-random">🎲 আরেকটা ক্যাপশন শিখুন</button>
         </div>
       </section>
 
@@ -1520,67 +1369,10 @@
         <div class="grid" id="shared-grid"></div>
       </section>
 
-      <section class="season-box" id="bday-section" hidden aria-labelledby="bday-h">
-        <div class="season-head">
-          <span class="season-ico" aria-hidden="true">🎂</span>
-          <div>
-            <h2 class="trend-h" id="bday-h">আজ জন্মদিন!</h2>
-            <p class="trend-sub" style="margin: 0;" id="bday-sub"></p>
-          </div>
-          <span class="season-pill" id="bday-pill">🎉 শুভ জন্মদিন</span>
-        </div>
-        <div id="bday-card"></div>
-      </section>
-
-      <section class="composer" id="birthday-section" aria-labelledby="birthday-h">
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true">🎂</span>
-          <div>
-            <h2 id="birthday-h">বন্ধুর জন্মদিন</h2>
-            <p>বন্ধুদের জন্মদিন সেভ করে রাখুন — তারিখ এলেই হোমে জন্মদিনের ক্যাপশনসহ মনে করিয়ে দেওয়া হবে। তালিকাটা শুধু এই ফোনেই থাকে।</p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="bday-name">বন্ধুর নাম</label>
-          <input id="bday-name" type="text" placeholder="যেমন: রাহাত" maxlength="60" autocomplete="off" />
-        </div>
-        <div class="field">
-          <label for="bday-date">জন্মদিনের তারিখ</label>
-          <input id="bday-date" type="date" aria-label="জন্মদিনের তারিখ" />
-        </div>
-        <div class="card-actions" style="justify-content: flex-start;">
-          <button class="act copy" type="button" id="bday-add">+ জন্মদিন সেভ করুন</button>
-        </div>
-        <div class="bday-list" id="bday-list" style="margin-top: 14px;"></div>
-        <p class="admin-empty" id="bday-empty" style="margin-top: 12px;">এখনো কারো জন্মদিন সেভ করেননি — উপরে নাম আর তারিখ দিয়ে সেভ করুন।</p>
-      </section>
-
       <section class="week-box" id="pick-section" hidden aria-labelledby="pick-h">
         <h2 class="trend-h" id="pick-h">⭐ এডমিনের পছন্দ</h2>
         <p class="trend-sub">সাইটের এডমিন নিজে বেছে দেওয়া বিশেষ ক্যাপশন — এডমিনের নিজের পছন্দের সেরাটা।</p>
         <div class="grid" id="pick-grid"></div>
-      </section>
-
-      <section class="composer" id="book-section" aria-labelledby="book-h">
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true">📕</span>
-          <div>
-            <h2 id="book-h">আমার ক্যাপশন বই</h2>
-            <p>প্রিয় আর সংগ্রহে রাখা ক্যাপশনগুলো সুন্দর একটা PDF বই হিসেবে ডাউনলোড করুন — নিজের সাজানো নিজের ক্যাপশন বই।</p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="book-title">বইয়ের নাম</label>
-          <input id="book-title" type="text" placeholder="যেমন: আমার প্রিয় ক্যাপশন" maxlength="60" />
-        </div>
-        <p class="admin-empty book-count" id="book-count"></p>
-        <div class="card-actions" style="justify-content: flex-start;">
-          <button class="btn-download" type="button" id="book-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-            PDF বই ডাউনলোড করুন
-          </button>
-        </div>
-        <p class="submit-note">বইটা এই ফোনেই তৈরি হয় — প্রিয় (❤) চাপা আর সংগ্রহে রাখা ক্যাপশনগুলোই বইয়ে যাবে, সর্বোচ্চ ৪০টি।</p>
       </section>
 
       <section class="composer" id="request-section" aria-labelledby="request-h">
@@ -1601,7 +1393,7 @@
         <div class="card-actions" style="justify-content: flex-start;">
           <button class="act copy" type="button" id="req-send">রিকোয়েস্ট পাঠান</button>
         </div>
-        <p class="submit-ok" id="req-ok" hidden>✓ রিকোয়েস্ট পাঠানো হয়েছে! ক্যাপশন তৈরি হলে এই সাইটেই প্রকাশ পাবে।</p>
+        <p class="submit-ok" id="req-ok" hidden>✓ ইমেইল অ্যাপ খুলেছে — সেন্ড চাপলেই রিকোয়েস্ট যাবে! ক্যাপশন তৈরি হলে এই সাইটেই প্রকাশ পাবে।</p>
       </section>
 
       <section class="composer maker" id="maker-section" aria-labelledby="maker-h">
@@ -1655,46 +1447,6 @@
           </button>
         </div>
 
-        <hr class="vid-divider" />
-        <h3 class="vid-h">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
-          স্ট্যাটাস ভিডিও মেকার
-        </h3>
-        <p>উপরের ক্যাপশন দিয়েই অ্যানিমেটেড স্ট্যাটাস ভিডিও বানান — ছবি নিজে ধীরে জুম-ইন/জুম-আউট আর প্যান হয়ে নড়বে, লেখাও অ্যানিমেট হয়ে আসবে; পুরো ভিডিওটাই জীবন্ত লাগবে। ছবি বেছে থাকলে সেটাই ব্যাকগ্রাউন্ড হবে, না থাকলে অ্যানিমেটেড রঙিন ব্যাকগ্রাউন্ড আসবে। প্রিভিউ নিজে নিজে চলতে থাকবে।</p>
-        <div class="vid-preview-wrap">
-          <canvas id="vid-preview" width="360" height="640" aria-label="স্ট্যাটাস ভিডিওর লাইভ প্রিভিউ"></canvas>
-        </div>
-        <div class="vid-voice-row">
-          <button class="btn-vid-voice" type="button" id="vid-play-voice" aria-pressed="false"></button>
-        </div>
-        <div class="seg-row">
-          <span class="seg-label">অ্যানিমেশন স্টাইল:</span>
-          <div class="seg" role="group" aria-label="ভিডিওর অ্যানিমেশন স্টাইল">
-            <button type="button" data-vstyle="fade" aria-pressed="true">ফেইড-ইন</button>
-            <button type="button" data-vstyle="type" aria-pressed="false">টাইপরাইটার</button>
-            <button type="button" data-vstyle="slide" aria-pressed="false">স্লাইড</button>
-          </div>
-        </div>
-        <div class="seg-row">
-          <span class="seg-label">ভিডিওর সময়:</span>
-          <div class="seg" role="group" aria-label="ভিডিওর দৈর্ঘ্য">
-            <button type="button" data-vdur="5" aria-pressed="false">৫ সেকেন্ড</button>
-            <button type="button" data-vdur="8" aria-pressed="true">৮ সেকেন্ড</button>
-            <button type="button" data-vdur="10" aria-pressed="false">১০ সেকেন্ড</button>
-          </div>
-        </div>
-        <div class="card-actions" style="justify-content: flex-start;">
-          <button class="btn-download" type="button" id="vid-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-            ভিডিও ডাউনলোড
-          </button>
-          <button class="btn-share" type="button" id="vid-share">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
-            ভিডিও শেয়ার
-          </button>
-        </div>
-        <p class="vid-status" id="vid-status" role="status" aria-live="polite"></p>
-        <p class="vid-note">ভিডিওটি আপনার ফোনের ব্রাউজারেই তৈরি হয় এবং ফোনেই ডাউনলোড হয় — সাইটে কিছু সংরক্ষণ হয় না। ভয়েসটি আপনার ফোনের নিজের স্পিচ ইঞ্জিনে বাজে, তাই সেটা সরাসরি ভিডিও ফাইলের ভেতরে রেকর্ড করা যায় না — ডাউনলোড করা ভিডিওতে ভয়েস থাকবে না; ভয়েস শুনতে উপরের "ভয়েসসহ প্লে" চাপুন (ডাউনলোড তৈরির সময়ও ভয়েসটি পাশাপাশি বাজবে)। ডাউনলোডের পর ভিডিওটি নিজে WhatsApp/Facebook স্ট্যাটাসে দিন; সাইট নিজে কারো অ্যাকাউন্টে পোস্ট করতে পারে না।</p>
       </section>
 
       <section class="admin-panel" id="admin-panel" hidden aria-labelledby="admin-h">
@@ -4850,31 +4602,24 @@
       if (pendRejectBtn) pendRejectBtn.addEventListener("click", function () { bulkPending(false, pendRejectBtn); });
 
       /* ============================================================
-         Caption requests — visitors ask for captions on a topic
-         (collection caption_requests, status "pending"); the admin
-         sees them on the রিকোয়েস্ট page, publishes a matching caption
-         and marks the request done, or deletes it.
+         Caption requests — visitors ask for captions on a topic.
+         The request opens the visitor's own email app with a
+         pre-filled mail to torikul20250@gmail.com (subject
+         "ক্যাপশন রিকোয়েস্ট", body with the topic and the visitor's
+         name), so it reaches the site owner directly.
          ============================================================ */
       document.getElementById("req-send").addEventListener("click", function () {
-        var btn = this;
         var topicEl = document.getElementById("req-topic");
         var topic = topicEl.value.trim();
         var name = document.getElementById("req-name").value.trim();
         if (!topic) { showToast("আগে কোন টপিকে ক্যাপশন চাই লিখুন"); topicEl.focus(); return; }
-        if (!db) { showToast("এখন পাঠানো যাচ্ছে না — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন"); return; }
-        btn.disabled = true;
-        db.collection("caption_requests").add({
-          topic: topic, name: name, status: "pending", createdAt: serverTs()
-        }).then(function () {
-          btn.disabled = false;
-          topicEl.value = "";
-          document.getElementById("req-name").value = "";
-          document.getElementById("req-ok").hidden = false;
-          showToast("রিকোয়েস্ট পাঠানো হয়েছে — ধন্যবাদ!");
-        }, function () {
-          btn.disabled = false;
-          showToast("পাঠানো যায়নি — আবার চেষ্টা করুন");
-        });
+        var subject = "ক্যাপশন রিকোয়েস্ট";
+        var body = "টপিক: " + topic + "\n" + (name ? "নাম: " + name + "\n" : "") + "\n— ST Caption BD সাইট থেকে পাঠানো রিকোয়েস্ট";
+        window.location.href = "mailto:torikul20250@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        topicEl.value = "";
+        document.getElementById("req-name").value = "";
+        document.getElementById("req-ok").hidden = false;
+        showToast("ইমেইল অ্যাপ খুলছে — পাঠিয়ে দিন!");
       });
 
       var reqList = document.getElementById("req-list");
@@ -7028,354 +6773,8 @@
       drawMakerPreview();
 
       /* ============================================================
-         Status Video Maker — the same caption becomes an animated
-         vertical (9:16) status video, rendered frame-by-frame on a
-         canvas in the visitor's own browser. The preview plays by
-         itself; "ভিডিও ডাউনলোড" records it with MediaRecorder into
-         a WebM file, and "ভিডিও শেয়ার" sends that file through the
-         phone share sheet (falling back to a download). Nothing is
-         uploaded or stored anywhere.
-         ============================================================ */
-      var vidStyle = "fade";        /* fade | type | slide */
-      var vidDur = 8;               /* seconds: 5 | 8 | 10 */
-      var vidPreview = document.getElementById("vid-preview");
-      var vidStatus = document.getElementById("vid-status");
-      var vidDlBtn = document.getElementById("vid-download");
-      var vidShareBtn = document.getElementById("vid-share");
-      var vidRecording = false;
-      var lastVideoBlob = null;
-      var lastVideoSig = "";
-      var vidReducedMotion = false;
-      try { vidReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-
-      function vidEase(x) { return 1 - Math.pow(1 - x, 3); }
-      function vidClamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
-      function vidLerpColor(a, b, k) {
-        return [Math.round(a[0] + (b[0] - a[0]) * k), Math.round(a[1] + (b[1] - a[1]) * k), Math.round(a[2] + (b[2] - a[2]) * k)];
-      }
-      function vidRgb(c) { return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"; }
-      /* Wrap text exactly like the still-image maker, shrinking to fit. */
-      function vidLayout(ctx, W, H, text) {
-        var maxW = W * 0.84, fontSize = Math.round(W * 0.082), lines = [];
-        while (fontSize >= Math.round(W * 0.04)) {
-          ctx.font = "700 " + fontSize + "px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-          lines = [];
-          var words = String(text).split(/\s+/), line = "";
-          for (var i = 0; i < words.length; i++) {
-            var test = line ? line + " " + words[i] : words[i];
-            if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; }
-            else { line = test; }
-          }
-          if (line) lines.push(line);
-          if (lines.length * fontSize * 1.5 <= H * 0.55) break;
-          fontSize -= 2;
-        }
-        return { lines: lines, fontSize: fontSize, lh: fontSize * 1.5, maxW: maxW };
-      }
-      function drawVideoFrame(ctx, W, H, t) {
-        var p = vidClamp01(t / vidDur);
-        /* --- Background: own photo with a slow zoom, or an animated navy/red gradient --- */
-        if (makerImg && makerImg.naturalWidth) {
-          /* Ken Burns: the photo itself moves the whole time — a slow zoom
-             in, a settle back out, and a gentle diagonal pan across the
-             frame, so the video feels alive, not just the text. kbS runs
-             0 → 1 → 0 across the video, which also keeps the looping
-             preview seamless (no jump when it restarts). */
-          var iw = makerImg.naturalWidth, ih = makerImg.naturalHeight;
-          var base = Math.max(W / iw, H / ih);
-          var kbS = vidReducedMotion ? 0.5 : 0.5 - 0.5 * Math.cos(2 * Math.PI * p);
-          var zoom = base * (1.12 + 0.17 * kbS);
-          var dw = iw * zoom, dh = ih * zoom;
-          var overX = Math.max(0, dw - W), overY = Math.max(0, dh - H);
-          var fracX = 0.5 + (kbS - 0.5) * 0.72;                        /* drifts sideways as it zooms */
-          var fracY = 0.5 + 0.30 * Math.sin(2 * Math.PI * p - 0.9);    /* gentle vertical drift */
-          var panX = -overX * Math.min(1, Math.max(0, fracX));
-          var panY = -overY * Math.min(1, Math.max(0, fracY));
-          ctx.fillStyle = "#0e2a3f"; ctx.fillRect(0, 0, W, H);
-          ctx.drawImage(makerImg, panX, panY, dw, dh);
-          ctx.fillStyle = "rgba(8,18,28,.38)"; ctx.fillRect(0, 0, W, H);
-        } else {
-          var wave = vidReducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(2 * Math.PI * p);
-          var top = vidLerpColor([14, 42, 63], [24, 62, 88], wave);
-          var bot = vidLerpColor([122, 36, 16], [200, 64, 31], 1 - wave);
-          var grad = ctx.createLinearGradient(0, 0, W * (0.25 + 0.5 * wave), H);
-          grad.addColorStop(0, vidRgb(top));
-          grad.addColorStop(1, vidRgb(bot));
-          ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-          /* slow drifting light circles, travelling further than before */
-          ctx.fillStyle = "rgba(255,255,255,.06)";
-          var cx1 = W * (0.22 + 0.13 * Math.sin(2 * Math.PI * p)), cy1 = H * (0.2 + 0.07 * Math.cos(2 * Math.PI * p));
-          ctx.beginPath(); ctx.arc(cx1, cy1, W * 0.34, 0, Math.PI * 2); ctx.fill();
-          var cx2 = W * (0.85 - 0.11 * Math.cos(2 * Math.PI * p)), cy2 = H * (0.82 + 0.06 * Math.sin(2 * Math.PI * p));
-          ctx.beginPath(); ctx.arc(cx2, cy2, W * 0.28, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#c8401f";
-          ctx.fillRect(0, 0, W, Math.round(H * 0.008));
-        }
-        /* --- Caption text --- */
-        var text = makerCaptionText();
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        if (!text) {
-          ctx.fillStyle = "rgba(255,255,255,.78)";
-          ctx.font = "600 " + Math.round(W * 0.048) + "px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-          ctx.fillText("ক্যাপশন বেছে নিলে ভিডিওতে দেখা যাবে", W / 2, H / 2, W * 0.86);
-        } else {
-          var lay = vidLayout(ctx, W, H, text);
-          var name = (typeof userName !== "undefined" && userName) ? String(userName).trim() : "";
-          var blockH = lay.lines.length * lay.lh + (name ? lay.fontSize * 1.15 : 0);
-          var y0 = (H - blockH) / 2;
-          /* soft scrim behind the text block */
-          ctx.fillStyle = "rgba(8,18,28,.42)";
-          ctx.fillRect(0, y0 - H * 0.035, W, blockH + H * 0.07);
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "700 " + lay.fontSize + "px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-          ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = W * 0.012; ctx.shadowOffsetY = 2;
-          if (vidStyle === "type") {
-            var full = lay.lines.join(" ");
-            var shown = Math.floor(full.length * vidClamp01(t / (vidDur * 0.62)));
-            var remain = shown;
-            lay.lines.forEach(function (ln, li) {
-              if (remain <= 0) return;
-              var take = Math.min(ln.length, remain);
-              var part = ln.slice(0, take);
-              remain -= ln.length + 1;
-              ctx.fillText(part, W / 2, y0 + lay.lh / 2 + li * lay.lh, lay.maxW);
-            });
-            if (shown < full.length && Math.floor(t * 2) % 2 === 0) {
-              /* blinking caret after the typed text */
-              var doneLines = 0, r2 = shown;
-              while (doneLines < lay.lines.length && r2 > lay.lines[doneLines].length) { r2 -= lay.lines[doneLines].length + 1; doneLines++; }
-              if (doneLines < lay.lines.length) {
-                var cur = lay.lines[doneLines].slice(0, r2);
-                var cw = ctx.measureText(cur).width;
-                ctx.fillRect(W / 2 + cw / 2 + W * 0.012, y0 + doneLines * lay.lh + lay.lh * 0.18, Math.max(3, W * 0.008), lay.lh * 0.64);
-              }
-            }
-          } else if (vidStyle === "slide") {
-            lay.lines.forEach(function (ln, i) {
-              var lt = vidEase(vidClamp01((t - i * 0.28) / 0.8));
-              ctx.save();
-              ctx.globalAlpha = lt;
-              ctx.fillText(ln, W / 2, y0 + lay.lh / 2 + i * lay.lh + (1 - lt) * H * 0.05, lay.maxW);
-              ctx.restore();
-            });
-          } else { /* fade */
-            var fa = vidEase(vidClamp01(t / 1.4));
-            ctx.save();
-            ctx.globalAlpha = fa;
-            lay.lines.forEach(function (ln, i) {
-              ctx.fillText(ln, W / 2, y0 + lay.lh / 2 + i * lay.lh + (1 - fa) * H * 0.018, lay.maxW);
-            });
-            ctx.restore();
-          }
-          ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-          if (name) {
-            var nAlpha = vidStyle === "type" ? vidClamp01((t - vidDur * 0.55) / 0.8) : vidEase(vidClamp01(t / 1.4));
-            ctx.save(); ctx.globalAlpha = Math.max(0, nAlpha);
-            ctx.font = "600 " + Math.round(lay.fontSize * 0.62) + "px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-            ctx.fillStyle = "rgba(255,255,255,.92)";
-            ctx.fillText("— " + name, W / 2, y0 + lay.lines.length * lay.lh + lay.fontSize * 0.55, lay.maxW);
-            ctx.restore();
-          }
-        }
-        /* --- Watermark + progress bar --- */
-        ctx.font = "700 " + Math.round(W * 0.036) + "px 'Baloo Da 2', 'Hind Siliguri', sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,.85)";
-        ctx.textAlign = "left";
-        ctx.fillText("ST Caption BD", W * 0.05, H * 0.965);
-        ctx.textAlign = "center";
-        ctx.fillStyle = "rgba(255,255,255,.28)"; ctx.fillRect(0, H - Math.max(3, H * 0.006), W, Math.max(3, H * 0.006));
-        ctx.fillStyle = "#c8401f"; ctx.fillRect(0, H - Math.max(3, H * 0.006), W * p, Math.max(3, H * 0.006));
-      }
-      /* --- Live preview: plays on its own while visible on screen --- */
-      var vidVisible = false, vidStartTs = 0;
-      function vidPreviewLoop(now) {
-        if (vidVisible && !vidRecording && vidPreview) {
-          if (!vidStartTs) vidStartTs = now;
-          var ctx = vidPreview.getContext("2d");
-          if (ctx) drawVideoFrame(ctx, vidPreview.width, vidPreview.height, ((now - vidStartTs) / 1000) % vidDur);
-        }
-        requestAnimationFrame(vidPreviewLoop);
-      }
-      if (vidPreview) {
-        if (vidReducedMotion) {
-          var pctx0 = vidPreview.getContext("2d");
-          if (pctx0) drawVideoFrame(pctx0, vidPreview.width, vidPreview.height, vidDur);
-        } else if ("IntersectionObserver" in window) {
-          new IntersectionObserver(function (entries) {
-            vidVisible = entries[0].isIntersecting;
-            if (vidVisible) vidStartTs = 0;
-          }, { threshold: 0.15 }).observe(vidPreview);
-          requestAnimationFrame(vidPreviewLoop);
-        } else {
-          vidVisible = true;
-          requestAnimationFrame(vidPreviewLoop);
-        }
-      }
-      function vidRestartPreview() {
-        vidStartTs = 0;
-        stopVidVoice();
-        if (vidReducedMotion && vidPreview) { var c = vidPreview.getContext("2d"); if (c) drawVideoFrame(c, vidPreview.width, vidPreview.height, vidDur); }
-      }
-      Array.prototype.forEach.call(document.querySelectorAll("[data-vstyle]"), function (b) {
-        b.addEventListener("click", function () {
-          vidStyle = b.getAttribute("data-vstyle");
-          Array.prototype.forEach.call(document.querySelectorAll("[data-vstyle]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-          vidRestartPreview();
-        });
-      });
-      Array.prototype.forEach.call(document.querySelectorAll("[data-vdur]"), function (b) {
-        b.addEventListener("click", function () {
-          vidDur = +(b.getAttribute("data-vdur") || 8);
-          Array.prototype.forEach.call(document.querySelectorAll("[data-vdur]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-          vidRestartPreview();
-        });
-      });
-      [makerCatSel, makerCapSel].forEach(function (el) { if (el) el.addEventListener("change", vidRestartPreview); });
-      if (makerTextEl) makerTextEl.addEventListener("input", vidRestartPreview);
-      /* --- Voice for the video: the preview speaks the caption aloud ---
-         The voice is the phone's own speech engine (same nicest female
-         voice as the Listen buttons), started from the tap so the browser
-         allows it. It plays live alongside the preview; it also plays
-         while a download is being recorded. The phone's speech audio
-         cannot be captured into the recorded file — there is no browser
-         API for that — so the downloaded video itself stays silent and
-         the note under the buttons says so plainly. */
-      var vidPlayVoiceBtn = document.getElementById("vid-play-voice");
-      var vidSpeaking = false;
-      function syncVidVoiceBtn() {
-        if (!vidPlayVoiceBtn) return;
-        vidPlayVoiceBtn.innerHTML = '<span class="spk-badge">' + ICON_SPEAKER + "</span>" + (vidSpeaking ? "ভয়েস বন্ধ করুন" : "ভয়েসসহ প্লে করুন");
-        vidPlayVoiceBtn.classList.toggle("playing", vidSpeaking);
-        vidPlayVoiceBtn.setAttribute("aria-pressed", vidSpeaking ? "true" : "false");
-      }
-      function stopVidVoice() {
-        if (!vidSpeaking) return;
-        vidSpeaking = false;
-        stopAloudText();
-        syncVidVoiceBtn();
-      }
-      /* Called when a caption-card Listen button takes over the speech
-         engine, so this button never shows "playing" when it is not. */
-      function onExternalSpeechStop() {
-        if (vidSpeaking) { vidSpeaking = false; syncVidVoiceBtn(); }
-      }
-      function vidCaptionIsEn(text) { return !/[\u0980-\u09FF]/.test(text || ""); }
-      function playVidVoice() {
-        var text = makerCaptionText();
-        if (!text) { showToast("আগে একটা ক্যাপশন বেছে নিন বা লিখুন"); return; }
-        if (vidSpeaking) { stopVidVoice(); return; }
-        vidStartTs = 0; /* restart the animation together with the voice */
-        var ok = speakAloudText(text, vidCaptionIsEn(text), function (on) {
-          vidSpeaking = on;
-          syncVidVoiceBtn();
-        });
-        if (!ok) showToast("এই ডিভাইসে ভয়েস সুবিধা নেই");
-      }
-      if (vidPlayVoiceBtn) {
-        syncVidVoiceBtn();
-        vidPlayVoiceBtn.addEventListener("click", playVidVoice);
-      }
-
-      /* --- Recording (canvas + MediaRecorder → WebM) --- */
-      function vidSig() {
-        return makerCaptionText() + "|" + vidStyle + "|" + vidDur + "|" + (makerImg ? "img" + makerImgSeq : "grad") + "|" + makerPos;
-      }
-      function vidSupported() {
-        return typeof MediaRecorder !== "undefined" && HTMLCanvasElement.prototype.captureStream;
-      }
-      function vidSetBusy(busy, label) {
-        vidRecording = busy;
-        if (vidDlBtn) vidDlBtn.disabled = busy;
-        if (vidShareBtn) vidShareBtn.disabled = busy;
-        if (vidPlayVoiceBtn) vidPlayVoiceBtn.disabled = busy;
-        if (label != null && vidStatus) vidStatus.textContent = label;
-      }
-      function recordVideo(done) {
-        if (!makerCaptionText()) { showToast("আগে একটা ক্যাপশন বেছে নিন বা লিখুন"); return; }
-        if (!vidSupported()) {
-          if (vidStatus) vidStatus.textContent = "এই ব্রাউজারে ভিডিও তৈরি সাপোর্ট করে না — উপরের স্ট্যাটাস ছবি ডাউনলোড ব্যবহার করুন।";
-          showToast("এই ব্রাউজারে ভিডিও তৈরি হয় না");
-          return;
-        }
-        var W = 720, H = 1280;
-        var canvas = document.createElement("canvas");
-        canvas.width = W; canvas.height = H;
-        var ctx = canvas.getContext("2d");
-        if (!ctx) { showToast("ভিডিও তৈরি করা যায়নি"); return; }
-        var stream, rec;
-        try {
-          stream = canvas.captureStream(30);
-          var mimes = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", ""];
-          var mime = "";
-          for (var m = 0; m < mimes.length; m++) { if (!mimes[m] || MediaRecorder.isTypeSupported(mimes[m])) { mime = mimes[m]; break; } }
-          rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-        } catch (e) {
-          if (vidStatus) vidStatus.textContent = "এই ব্রাউজারে ভিডিও তৈরি সাপোর্ট করে না — উপরের স্ট্যাটাস ছবি ডাউনলোড ব্যবহার করুন।";
-          return;
-        }
-        var chunks = [];
-        rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
-        rec.onstop = function () {
-          var blob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
-          lastVideoBlob = blob; lastVideoSig = vidSig();
-          vidSetBusy(false, "ভিডিও তৈরি হয়ে গেছে ✓ — ভয়েস শুনতে উপরের প্রিভিউতে \"ভয়েসসহ প্লে\" চাপুন");
-          done(blob);
-        };
-        vidSetBusy(true, "ভিডিও তৈরি হচ্ছে…");
-        drawVideoFrame(ctx, W, H, 0);
-        try { rec.start(200); } catch (e) { vidSetBusy(false, ""); showToast("ভিডিও তৈরি করা যায়নি"); return; }
-        /* Speak the caption aloud while the video is being made, so the
-           recording is accompanied by the voice live. (The speech audio
-           itself cannot be captured into the file — see the note above.) */
-        vidSpeaking = false; syncVidVoiceBtn();
-        var recVoiceOn = speakAloudText(makerCaptionText(), vidCaptionIsEn(makerCaptionText()), function (on) {
-          if (!on) recVoiceOn = false;
-        });
-        var t0 = performance.now();
-        (function frame(now) {
-          var el = (now - t0) / 1000;
-          drawVideoFrame(ctx, W, H, Math.min(el, vidDur));
-          if (vidStatus) vidStatus.textContent = "ভিডিও তৈরি হচ্ছে…" + (recVoiceOn ? " ভয়েস বাজছে…" : "") + " আর " + Math.max(0, Math.ceil(vidDur - el)) + " সেকেন্ড";
-          if (el < vidDur) { requestAnimationFrame(frame); }
-          else {
-            if (recVoiceOn) { stopAloudText(); recVoiceOn = false; }
-            try { rec.stop(); } catch (e) { vidSetBusy(false, ""); }
-          }
-        })(t0);
-      }
-      function vidSaveFile(blob) {
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "st-caption-status-video.webm";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      }
-      if (vidDlBtn) vidDlBtn.addEventListener("click", function () {
-        if (vidRecording) return;
-        if (lastVideoBlob && lastVideoSig === vidSig()) { vidSaveFile(lastVideoBlob); showToast("ভিডিও ডাউনলোড হচ্ছে…"); return; }
-        recordVideo(function (blob) { vidSaveFile(blob); showToast("ভিডিও ডাউনলোড হচ্ছে…"); });
-      });
-      if (vidShareBtn) vidShareBtn.addEventListener("click", function () {
-        if (vidRecording) return;
-        function shareBlob(blob) {
-          var file = null;
-          try { file = new File([blob], "st-caption-status-video.webm", { type: blob.type || "video/webm" }); } catch (e) {}
-          if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-            navigator.share({ files: [file], title: "ST Caption BD — স্ট্যাটাস ভিডিও" }).catch(function () {});
-          } else {
-            vidSaveFile(blob);
-            showToast("এই ব্রাউজারে সরাসরি শেয়ার হয় না — ভিডিও ডাউনলোড করে নিন");
-          }
-        }
-        if (lastVideoBlob && lastVideoSig === vidSig()) { shareBlob(lastVideoBlob); return; }
-        recordVideo(shareBlob);
-      });
-
-      /* ============================================================
-         NEW TOOLS PACK — generator, learn-English, greeting,
-         daily plan, search trends, my collection, monthly contest.
+         NEW TOOLS PACK — generator, greeting,
+         search trends, my collection.
          Everything is built from the site's own captions only.
          Generated / suggested captions are for the visitor's own
          use; nothing here publishes anything publicly — publishing
@@ -7552,103 +6951,6 @@
       if (genAgainBtn) genAgainBtn.addEventListener("click", genGenerate);
       if (genTopicEl) genTopicEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); genGenerate(); } });
 
-      /* ---------- (2) Learn English with captions ---------- */
-      var LEARN_GLOSS = {
-        love: "ভালোবাসা", heart: "হৃদয় / মন", smile: "হাসি", tears: "চোখের পানি", tear: "চোখের পানি",
-        friend: "বন্ধু", friends: "বন্ধুরা", life: "জীবন", dream: "স্বপ্ন", dreams: "স্বপ্নগুলো",
-        night: "রাত", day: "দিন", pain: "কষ্ট", happy: "সুখী", sad: "দুঃখী", time: "সময়",
-        people: "মানুষ", story: "গল্প", world: "পৃথিবী", beautiful: "সুন্দর", never: "কখনো না",
-        always: "সবসময়", alone: "একা", memory: "স্মৃতি", memories: "স্মৃতিগুলো", hope: "আশা",
-        light: "আলো", dark: "অন্ধকার", sky: "আকাশ", moon: "চাঁদ", sun: "সূর্য", rain: "বৃষ্টি",
-        trust: "বিশ্বাস", respect: "সম্মান", success: "সাফল্য", morning: "সকাল", evening: "সন্ধ্যা",
-        birthday: "জন্মদিন", peace: "শান্তি", faith: "ঈমান / বিশ্বাস", strong: "শক্তিশালী",
-        true: "সত্যি", good: "ভালো", bad: "খারাপ", new: "নতুন", old: "পুরনো", big: "বড়",
-        small: "ছোট", eyes: "চোখ", eye: "চোখ", stay: "থাকা", leave: "চলে যাওয়া", wait: "অপেক্ষা করা",
-        learn: "শেখা", win: "জেতা", lose: "হারা", care: "যত্ন", words: "কথা", word: "শব্দ",
-        silence: "নীরবতা", broken: "ভাঙা", glass: "কাঁচ", king: "রাজা", style: "স্টাইল"
-      };
-      var learnSel = document.getElementById("learn-cap");
-      var learnBnEl = document.getElementById("learn-bn");
-      var learnEnEl = document.getElementById("learn-en");
-      var learnWordsEl = document.getElementById("learn-words");
-      var learnNoteEl = document.getElementById("learn-note");
-      (function fillLearnCaps() {
-        if (!learnSel) return;
-        CAPTIONS.forEach(function (cap) {
-          var o = document.createElement("option");
-          o.value = cap.id;
-          o.textContent = cap.t.length > 55 ? cap.t.slice(0, 55) + "…" : cap.t;
-          learnSel.appendChild(o);
-        });
-      })();
-      function learnTranslate(text) {
-        var gUrl = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=" + encodeURIComponent(text);
-        return fetch(gUrl).then(function (r) {
-          if (!r.ok) throw new Error("bad");
-          return r.json();
-        }).then(function (data) {
-          var out = "";
-          (data[0] || []).forEach(function (seg) { if (seg && seg[0]) out += seg[0]; });
-          if (!out.trim()) throw new Error("empty");
-          return out;
-        }).catch(function () {
-          var mUrl = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=bn%7Cen";
-          return fetch(mUrl).then(function (r) {
-            if (!r.ok) throw new Error("bad");
-            return r.json();
-          }).then(function (data) {
-            var out = data && data.responseData && data.responseData.translatedText;
-            if (!out || !out.trim()) throw new Error("empty");
-            return out;
-          });
-        });
-      }
-      function learnShow() {
-        if (!learnSel || !learnBnEl || !learnEnEl) return;
-        var cap = findCapById(learnSel.value);
-        if (!cap) return;
-        learnBnEl.textContent = cap.t;
-        learnEnEl.textContent = "অনুবাদ আসছে…";
-        if (learnWordsEl) learnWordsEl.innerHTML = "";
-        if (learnNoteEl) learnNoteEl.hidden = true;
-        learnTranslate(cap.t).then(function (en) {
-          if (!learnSel || findCapById(learnSel.value) !== cap) return;
-          learnEnEl.textContent = en;
-          if (learnWordsEl) {
-            learnWordsEl.innerHTML = "";
-            var seen = {}, found = 0;
-            String(en).toLowerCase().replace(/[^a-z\s'-]/g, " ").split(/\s+/).forEach(function (w) {
-              if (!w || seen[w] || !LEARN_GLOSS[w]) return;
-              seen[w] = true; found++;
-              var chip = document.createElement("span");
-              chip.className = "word-chip";
-              var b = document.createElement("b");
-              b.textContent = w;
-              chip.appendChild(b);
-              chip.appendChild(document.createTextNode(" = " + LEARN_GLOSS[w]));
-              learnWordsEl.appendChild(chip);
-            });
-            if (!found) {
-              var none = document.createElement("span");
-              none.className = "word-chip";
-              none.textContent = "এই অনুবাদে সহজ-শব্দের তালিকার শব্দ পাওয়া যায়নি — আরেকটা ক্যাপশন চেষ্টা করুন";
-              learnWordsEl.appendChild(none);
-            }
-          }
-        }, function () {
-          if (learnNoteEl) learnNoteEl.hidden = false;
-          learnEnEl.textContent = "অনুবাদ আনা যায়নি।";
-        });
-      }
-      if (learnSel) learnSel.addEventListener("change", learnShow);
-      var learnRandBtn = document.getElementById("learn-random");
-      if (learnRandBtn) learnRandBtn.addEventListener("click", function () {
-        if (!learnSel || !CAPTIONS.length) return;
-        learnSel.value = pickRand(CAPTIONS).id;
-        learnShow();
-      });
-      learnShow();
-
       /* ---------- (3) Greeting by time of day (Dhaka) ---------- */
       function dhakaHour() {
         try {
@@ -7687,54 +6989,6 @@
         cardBox.appendChild(card);
         sec.hidden = false;
         if (typeof i18nRefresh === "function") i18nRefresh(sec);
-      })();
-
-      /* ---------- (4) Daily posting plan — আজ কী পোস্ট করবো ---------- */
-      (function renderPlan() {
-        var listEl = document.getElementById("plan-list");
-        var cardBox = document.getElementById("plan-card");
-        if (!listEl || !cardBox) return;
-        var PLAN = [
-          { d: "রবিবার", cat: "greetings", label: "শুভেচ্ছা দিয়ে সপ্তাহ শুরু করুন" },
-          { d: "সোমবার", cat: "motivation", label: "প্রেরণার ক্যাপশন" },
-          { d: "মঙ্গলবার", cat: "funny", label: "ফানি ক্যাপশন" },
-          { d: "বুধবার", cat: "friendship", label: "বন্ধুত্বের ক্যাপশন" },
-          { d: "বৃহস্পতিবার", cat: "love", label: "ভালোবাসার ক্যাপশন" },
-          { d: "শুক্রবার", cat: "islamic", label: "ইসলামিক স্ট্যাটাস" },
-          { d: "শনিবার", cat: "nature", label: "প্রকৃতি ও ভ্রমণের ক্যাপশন" }
-        ];
-        var kp = dhakaDateKey().split("-");
-        var dt = new Date(Date.UTC(+kp[0], +kp[1] - 1, +kp[2]));
-        var today = dt.getUTCDay();
-        var dayNum = Math.floor(dt.getTime() / 86400000);
-        var pill = document.getElementById("plan-today-pill");
-        if (pill) pill.textContent = "আজ: " + PLAN[today].d;
-        [1, 2, 3, 4, 5, 6, 0].forEach(function (i) {
-          var row = document.createElement("div");
-          row.className = "plan-row" + (i === today ? " today" : "");
-          var dEl = document.createElement("span");
-          dEl.className = "plan-day";
-          dEl.textContent = PLAN[i].d;
-          row.appendChild(dEl);
-          var lEl = document.createElement("span");
-          lEl.textContent = PLAN[i].label;
-          row.appendChild(lEl);
-          if (i === today) {
-            var tEl = document.createElement("span");
-            tEl.className = "plan-tag";
-            tEl.textContent = "আজ";
-            row.appendChild(tEl);
-          }
-          listEl.appendChild(row);
-        });
-        var pool = capsForLang("bn").filter(function (c) { return c.c === PLAN[today].cat; });
-        if (pool.length) {
-          var cap = pool[dayNum % pool.length];
-          var card = buildCard(cap);
-          card.id = "plan-" + cap.id;
-          cardBox.appendChild(card);
-          if (typeof i18nRefresh === "function") i18nRefresh(cardBox);
-        }
       })();
 
       /* ---------- (5) Search trends — real search counts (Firestore) ---------- */
@@ -7831,184 +7085,6 @@
         showToast("সংগ্রহ খালি করা হয়েছে");
       });
       renderCollection();
-
-      /* ---------- (7) Monthly contest — public side + admin ---------- */
-      var MONTH_THEMES = ["নতুন বছরের স্বপ্ন", "ভালোবাসা", "দেশ ও স্বাধীনতা", "বৈশাখের আনন্দ", "মায়ের ভালোবাসা", "বৃষ্টির দিন", "বন্ধুত্ব", "কষ্ট ও আশা", "শরতের আকাশ", "উৎসবের আনন্দ", "শীতের সকাল", "বিজয়ের গল্প"];
-      var CONTEST_CFG = { theme: "", month: "", winnerText: "", winnerName: "", winnerCat: "" };
-      function contestMonthKey() { return dhakaDateKey().slice(0, 7); }
-      function contestThemeNow() {
-        if (CONTEST_CFG.month === contestMonthKey() && CONTEST_CFG.theme) return CONTEST_CFG.theme;
-        var m = +dhakaDateKey().split("-")[1];
-        return MONTH_THEMES[(m - 1) % 12];
-      }
-      function paintContestTheme() {
-        var el = document.getElementById("contest-theme");
-        if (el) el.textContent = contestThemeNow();
-        var ct = document.getElementById("ct-theme");
-        if (ct && document.activeElement !== ct) ct.value = contestThemeNow();
-      }
-      function paintContestAdminWinner() {
-        var el = document.getElementById("contest-winner-admin");
-        if (!el) return;
-        el.innerHTML = "";
-        if (CONTEST_CFG.winnerText) {
-          var p = document.createElement("p");
-          p.className = "admin-empty";
-          p.textContent = "বর্তমান বিজয়ী: " + (CONTEST_CFG.winnerName || "—") + " — “" + CONTEST_CFG.winnerText + "”";
-          el.appendChild(p);
-        }
-      }
-      function renderContestWinner() {
-        var sec = document.getElementById("contest-winner-section");
-        var grid = document.getElementById("contest-winner-grid");
-        if (!sec || !grid) return;
-        if (!CONTEST_CFG.winnerText) { sec.hidden = true; return; }
-        var cap = {
-          id: "contestwin",
-          t: CONTEST_CFG.winnerText,
-          c: catById[CONTEST_CFG.winnerCat] ? CONTEST_CFG.winnerCat : "bio",
-          lang: "bn"
-        };
-        grid.innerHTML = "";
-        var card = buildCard(cap);
-        card.id = "contest-winner-card";
-        grid.appendChild(card);
-        var sub = document.getElementById("contest-winner-sub");
-        if (sub) sub.textContent = "বিজয়ী: " + (CONTEST_CFG.winnerName || "—") + (CONTEST_CFG.theme ? " · থিম: " + CONTEST_CFG.theme : "") + " — প্রতিযোগিতা সেকশনে গিয়ে পরের মাসের প্রতিযোগিতায় অংশ নিন।";
-        sec.hidden = false;
-        if (typeof i18nRefresh === "function") i18nRefresh(grid);
-      }
-      paintContestTheme();
-      var contestCatSel = document.getElementById("contest-cat");
-      if (contestCatSel) fillCatSelect(contestCatSel);
-      var contestSendBtn = document.getElementById("contest-send");
-      if (contestSendBtn) contestSendBtn.addEventListener("click", function () {
-        var text = document.getElementById("contest-text").value.trim();
-        var name = document.getElementById("contest-name").value.trim();
-        if (!text) { showToast("আগে ক্যাপশনটি লিখুন"); return; }
-        if (!name) { showToast("আপনার নাম লিখুন — বিজয়ী হলে নামসহ দেখাবে"); return; }
-        if (!db) { showToast("সার্ভারের সাথে সংযোগ হয়নি — পরে আবার চেষ্টা করুন"); return; }
-        var btn = this;
-        btn.disabled = true;
-        db.collection("caption_contest").add({
-          text: text, name: name, cat: contestCatSel ? contestCatSel.value : "bio",
-          theme: contestThemeNow(), month: contestMonthKey(), status: "pending", createdAt: serverTs()
-        }).then(function () {
-          btn.disabled = false;
-          document.getElementById("contest-text").value = "";
-          document.getElementById("contest-ok").hidden = false;
-          showToast("প্রতিযোগিতায় পাঠানো হয়েছে — ধন্যবাদ!");
-        }, function () {
-          btn.disabled = false;
-          showToast("পাঠানো যায়নি — আবার চেষ্টা করুন");
-        });
-      });
-      var contestUnsub = null;
-      function startContestListener() {
-        if (!db || contestUnsub) return;
-        try {
-          contestUnsub = db.collection("caption_contest").onSnapshot(function (snap) {
-            var items = [];
-            snap.forEach(function (doc) {
-              var d = doc.data() || {};
-              items.push({
-                fid: doc.id, text: d.text || "", name: d.name || "", cat: d.cat || "",
-                theme: d.theme || "", month: d.month || "", status: d.status || "pending",
-                ts: (d.createdAt && d.createdAt.toDate) ? d.createdAt.toDate() : null
-              });
-            });
-            items.sort(function (a, b) { return (b.ts ? b.ts.getTime() : 0) - (a.ts ? a.ts.getTime() : 0); });
-            renderContestAdmin(items);
-          }, function () { renderContestAdmin([]); });
-        } catch (e) {}
-      }
-      function renderContestAdmin(items) {
-        var list = document.getElementById("contest-list");
-        if (!list) return;
-        var cnt = document.getElementById("contest-count");
-        if (cnt) cnt.textContent = bn(items.length);
-        var badge = document.getElementById("menu-contest-badge");
-        if (badge) { badge.textContent = bn(items.length); badge.hidden = items.length === 0; }
-        var emp = document.getElementById("contest-empty");
-        if (emp) emp.hidden = items.length > 0;
-        list.innerHTML = "";
-        items.forEach(function (item) {
-          var box = document.createElement("div");
-          box.className = "pend-item";
-          var tx = document.createElement("p");
-          tx.className = "pend-text";
-          tx.textContent = item.text;
-          box.appendChild(tx);
-          var meta = document.createElement("div");
-          meta.className = "pend-meta";
-          var cat = catById[item.cat];
-          meta.textContent = (item.name || "—") + " · থিম: " + (item.theme || "—") + (cat ? " · " + cat.name : "") + (item.status === "winner" ? " · 🏆 বিজয়ী" : "");
-          box.appendChild(meta);
-          var acts = document.createElement("div");
-          acts.className = "pend-actions";
-          var btnWin = document.createElement("button");
-          btnWin.type = "button";
-          btnWin.className = "act approve";
-          btnWin.textContent = "🏆 বিজয়ী করুন";
-          btnWin.addEventListener("click", function () {
-            if (!db) { showToast("সার্ভারের সাথে সংযোগ হয়নি"); return; }
-            db.collection("caption_config").doc("contest").set({
-              winnerText: item.text, winnerName: item.name, winnerCat: item.cat || "bio",
-              theme: item.theme || contestThemeNow(), month: item.month || contestMonthKey(), updatedAt: serverTs()
-            }, { merge: true }).then(function () {
-              db.collection("caption_contest").doc(item.fid).update({ status: "winner" }).catch(noop);
-              logActivity("প্রতিযোগিতার বিজয়ী ঘোষণা হয়েছে", (item.name || "") + " — " + item.text);
-              showToast("বিজয়ী ঘোষণা হয়েছে — হোমে 'মাসের সেরা'-তে দেখা যাচ্ছে 🏆");
-            }, function () { showToast("বিজয়ী করা যায়নি — আবার চেষ্টা করুন"); });
-          });
-          acts.appendChild(btnWin);
-          var btnDel = document.createElement("button");
-          btnDel.type = "button";
-          btnDel.className = "act danger";
-          btnDel.textContent = "মুছুন";
-          btnDel.addEventListener("click", function () {
-            if (!db) { showToast("সার্ভারের সাথে সংযোগ হয়নি"); return; }
-            db.collection("caption_contest").doc(item.fid).delete().then(function () {
-              logActivity("প্রতিযোগিতার জমা মোছা হয়েছে", item.text);
-              showToast("মুছে ফেলা হয়েছে");
-            }, function () { showToast("মোছা যায়নি — আবার চেষ্টা করুন"); });
-          });
-          acts.appendChild(btnDel);
-          box.appendChild(acts);
-          list.appendChild(box);
-        });
-        if (typeof i18nRefresh === "function") i18nRefresh(list);
-        paintContestAdminWinner();
-      }
-      var ctThemeSaveBtn = document.getElementById("ct-theme-save");
-      if (ctThemeSaveBtn) ctThemeSaveBtn.addEventListener("click", function () {
-        var val = document.getElementById("ct-theme").value.trim();
-        if (!val) { showToast("আগে থিম লিখুন"); return; }
-        if (!db) { showToast("সার্ভারের সাথে সংযোগ হয়নি — সেভ করা যাচ্ছে না"); return; }
-        db.collection("caption_config").doc("contest").set({
-          theme: val, month: contestMonthKey(), updatedAt: serverTs()
-        }, { merge: true }).then(function () {
-          document.getElementById("ct-theme-ok").hidden = false;
-          showToast("থিম সেভ হয়েছে");
-        }, function () { showToast("সেভ করা যায়নি — আবার চেষ্টা করুন"); });
-      });
-      if (db) {
-        try {
-          db.collection("caption_config").doc("contest").onSnapshot(function (doc) {
-            var d = (doc && doc.exists && doc.data()) || {};
-            CONTEST_CFG = {
-              theme: d.theme ? String(d.theme) : "",
-              month: d.month ? String(d.month) : "",
-              winnerText: d.winnerText ? String(d.winnerText) : "",
-              winnerName: d.winnerName ? String(d.winnerName) : "",
-              winnerCat: d.winnerCat ? String(d.winnerCat) : ""
-            };
-            paintContestTheme();
-            renderContestWinner();
-            paintContestAdminWinner();
-          }, noop);
-        } catch (e) {}
-      }
 
       /* ============================================================
          Notifications — in-site bell. New captions published by the
@@ -8160,21 +7236,16 @@
       paintFollowBtns();
 
       /* ============================================================
-         Batch B — six more tools, all working from the site's own
+         Batch B — four more tools, all working from the site's own
          captions:
          1) সবচেয়ে বেশি শেয়ার — real share counts (caption_capstats
             "shares", incremented by every card share tap) ranked on
             the home page.
-         2) বন্ধুর জন্মদিন — birthdays saved on this phone only; when
-            the day comes (or is within 3 days) the home page reminds
-            with a ready birthday caption.
-         3) এডমিনের পছন্দ — the admin picks one caption in
+         2) এডমিনের পছন্দ — the admin picks one caption in
             caption_config/pick; it shows on the home page.
-         4) ডার্ক মোড — manual light/dark toggle, saved on this phone.
-         5) ফন্ট স্টাইল — bold / handwriting / decorative fonts for
+         3) ডার্ক মোড — manual light/dark toggle, saved on this phone.
+         4) ফন্ট স্টাইল — bold / handwriting / decorative fonts for
             downloaded caption images (card images + status maker).
-         6) আমার ক্যাপশন বই — favourites + collection as a real PDF
-            book, rendered page-by-page on canvas in this browser.
          ============================================================ */
 
       /* ---------- 4) Dark mode toggle ---------- */
@@ -8363,289 +7434,6 @@
           }, noop);
         } catch (e) {}
       }
-
-      /* ---------- 2) Friend birthdays ---------- */
-      var BDAYS = [];
-      try { BDAYS = JSON.parse(localStorage.getItem("stcap-birthdays-v1") || "[]") || []; } catch (e) { BDAYS = []; }
-      if (!Array.isArray(BDAYS)) BDAYS = [];
-      BDAYS = BDAYS.filter(function (e) { return e && e.name && e.date; });
-      function saveBdays() { try { localStorage.setItem("stcap-birthdays-v1", JSON.stringify(BDAYS)); } catch (e) {} }
-      function bdayDaysLeft(entry) {
-        var tp = dhakaDateKey().split("-");
-        var mp = String(entry.date).slice(5).split("-");
-        var ty = +tp[0];
-        var now = Date.UTC(ty, +tp[1] - 1, +tp[2]);
-        var cand = Date.UTC(ty, +mp[0] - 1, +mp[1]);
-        if (cand < now) cand = Date.UTC(ty + 1, +mp[0] - 1, +mp[1]);
-        return Math.round((cand - now) / 86400000);
-      }
-      function bdayLabel(entry) {
-        var p = String(entry.date).split("-");
-        var d = new Date(+p[0], +p[1] - 1, +p[2]);
-        return d.toLocaleDateString("bn-BD", { day: "numeric", month: "long" });
-      }
-      function renderBdayList() {
-        var list = document.getElementById("bday-list");
-        var emp = document.getElementById("bday-empty");
-        if (!list) return;
-        var sorted = BDAYS.slice().sort(function (a, b) { return bdayDaysLeft(a) - bdayDaysLeft(b); });
-        list.innerHTML = "";
-        sorted.forEach(function (e) {
-          var row = document.createElement("div");
-          row.className = "bday-row";
-          var nm = document.createElement("span");
-          nm.className = "bday-name";
-          nm.textContent = "🎂 " + e.name;
-          row.appendChild(nm);
-          var wh = document.createElement("span");
-          wh.className = "bday-when";
-          wh.textContent = bdayLabel(e);
-          row.appendChild(wh);
-          var d = bdayDaysLeft(e);
-          var left = document.createElement("span");
-          left.className = "bday-left" + (d === 0 ? "" : " soon");
-          left.textContent = d === 0 ? "আজই!" : "আর " + bn(d) + " দিন";
-          row.appendChild(left);
-          var del = document.createElement("button");
-          del.type = "button";
-          del.className = "act danger";
-          del.textContent = "মুছুন";
-          del.setAttribute("aria-label", e.name + "-এর জন্মদিন মুছুন");
-          del.addEventListener("click", function () {
-            BDAYS = BDAYS.filter(function (x) { return !(x.name === e.name && x.date === e.date); });
-            saveBdays();
-            renderBdayList();
-            renderBdayReminder();
-            showToast("জন্মদিন মোছা হয়েছে");
-          });
-          row.appendChild(del);
-          list.appendChild(row);
-        });
-        if (emp) emp.hidden = BDAYS.length > 0;
-        i18nRefresh(list);
-      }
-      function renderBdayReminder() {
-        var sec = document.getElementById("bday-section");
-        if (!sec) return;
-        var best = null;
-        BDAYS.forEach(function (e) {
-          var d = bdayDaysLeft(e);
-          if (d <= 3 && (!best || d < best.days)) best = { e: e, days: d };
-        });
-        if (!best) { sec.hidden = true; return; }
-        var todays = BDAYS.filter(function (e) { return bdayDaysLeft(e) === 0; });
-        var h = document.getElementById("bday-h");
-        var sub = document.getElementById("bday-sub");
-        var pill = document.getElementById("bday-pill");
-        if (todays.length) {
-          var names = todays.map(function (e) { return e.name; }).join(", ");
-          h.textContent = "🎂 আজ " + names + "-এর জন্মদিন!";
-          sub.textContent = "প্রিয় মানুষটার জন্মদিন ভুলে যাবেন না — নিচের ক্যাপশনটা কপি বা শেয়ার করে শুভেচ্ছা জানিয়ে দিন।";
-          pill.textContent = "🎉 আজই জন্মদিন";
-        } else {
-          h.textContent = "🎂 জন্মদিন আসছে!";
-          sub.textContent = "আর মাত্র " + bn(best.days) + " দিন পর " + best.e.name + "-এর জন্মদিন (" + bdayLabel(best.e) + ") — ক্যাপশনটা এখনই রেডি রাখুন।";
-          pill.textContent = "আর " + bn(best.days) + " দিন বাকি";
-        }
-        var pool = CAPTIONS.filter(function (c) { return c.c === "birthday"; });
-        var holder = document.getElementById("bday-card");
-        holder.innerHTML = "";
-        if (pool.length) {
-          var idx = Math.floor(Date.now() / 86400000) % pool.length;
-          var card = buildCard(pool[idx]);
-          card.id = "bdayrem-" + pool[idx].id;
-          holder.appendChild(card);
-        }
-        sec.hidden = false;
-        i18nRefresh(sec);
-      }
-      var bdayAddBtn = document.getElementById("bday-add");
-      if (bdayAddBtn) bdayAddBtn.addEventListener("click", function () {
-        var name = document.getElementById("bday-name").value.trim();
-        var date = document.getElementById("bday-date").value;
-        if (!name) { showToast("আগে বন্ধুর নাম লিখুন"); return; }
-        if (!date) { showToast("জন্মদিনের তারিখ বেছে নিন"); return; }
-        BDAYS.push({ name: name, date: date });
-        saveBdays();
-        document.getElementById("bday-name").value = "";
-        renderBdayList();
-        renderBdayReminder();
-        showToast("জন্মদিন সেভ হয়েছে 🎂 তারিখ এলেই হোমে মনে করিয়ে দেওয়া হবে");
-      });
-      renderBdayList();
-      renderBdayReminder();
-
-      /* ---------- 6) My caption book (PDF) ---------- */
-      function bookCaps() {
-        var seen = {}, out = [];
-        function add(id) {
-          var cap = findCapById(id);
-          if (cap && catById[cap.c] && !seen[cap.id]) { seen[cap.id] = 1; out.push(cap); }
-        }
-        Object.keys(favorites).forEach(add);
-        COLL.ids.forEach(add);
-        return out;
-      }
-      function paintBookCount() {
-        var el = document.getElementById("book-count");
-        if (!el) return;
-        var n = bookCaps().length;
-        el.textContent = n
-          ? "এখন প্রিয় আর সংগ্রহ মিলিয়ে " + bn(Math.min(n, 40)) + "টি ক্যাপশন বইয়ে যাবে।"
-          : "এখনো প্রিয় বা সংগ্রহে কোনো ক্যাপশন নেই — যেকোনো ক্যাপশনে প্রিয় বা সংগ্রহে রাখুন চাপলেই সেটা বইয়ে যাবে।";
-      }
-      function wrapLines(ctx, text, maxW) {
-        var words = String(text).split(/\s+/), lines = [], line = "";
-        for (var i = 0; i < words.length; i++) {
-          var test = line ? line + " " + words[i] : words[i];
-          if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; }
-          else { line = test; }
-        }
-        if (line) lines.push(line);
-        return lines;
-      }
-      function bookCoverCanvas(title) {
-        var W = 810, H = 1080, cv = document.createElement("canvas");
-        cv.width = W; cv.height = H;
-        var ctx = cv.getContext("2d");
-        ctx.fillStyle = "#0e2a3f"; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = "#c8401f"; ctx.fillRect(0, 0, W, 26); ctx.fillRect(0, H - 26, W, 26);
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.font = "700 42px 'Baloo Da 2', 'Hind Siliguri', sans-serif";
-        ctx.fillStyle = "#e8623d";
-        ctx.fillText("ST Caption BD", W / 2, 150, W - 120);
-        var fontSize = 62, lines = [];
-        while (fontSize >= 34) {
-          ctx.font = imgFontStr(700, fontSize);
-          lines = wrapLines(ctx, title, W - 140);
-          if (lines.length <= 4) break;
-          fontSize -= 4;
-        }
-        ctx.fillStyle = "#ffffff";
-        var lh = fontSize * 1.45, y0 = H / 2 - (lines.length * lh) / 2 + lh / 2;
-        lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, y0 + i * lh, W - 140); });
-        ctx.font = "600 33px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,.78)";
-        ctx.fillText("আমার প্রিয় ক্যাপশনের সংকলন", W / 2, H - 200, W - 120);
-        var nm = (userName || "").trim();
-        if (nm) {
-          ctx.font = "600 30px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-          ctx.fillStyle = "rgba(255,255,255,.85)";
-          ctx.fillText("সংকলন: " + nm, W / 2, H - 148, W - 120);
-        }
-        ctx.font = "500 27px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,.55)";
-        ctx.fillText(new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }), W / 2, H - 96, W - 120);
-        return cv;
-      }
-      function bookPageCanvas(cap, pageNo) {
-        var W = 810, H = 1080, cv = document.createElement("canvas");
-        cv.width = W; cv.height = H;
-        var ctx = cv.getContext("2d");
-        var cat = catById[cap.c];
-        var accent = cat ? cat.color : "#c8401f";
-        ctx.fillStyle = "#fffaf1"; ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = "#e7ddcb"; ctx.lineWidth = 3; ctx.strokeRect(20, 20, W - 40, H - 40);
-        ctx.fillStyle = accent; ctx.fillRect(20, 20, W - 40, 22);
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        if (cat) {
-          var label = (cat.icon ? cat.icon + "  " : "") + cat.name;
-          ctx.font = "600 34px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-          var pw = Math.min(ctx.measureText(label).width + 56, W - 160);
-          ctx.fillStyle = accent;
-          roundRectPath(ctx, (W - pw) / 2, 96, pw, 64, 32);
-          ctx.fill();
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(label, W / 2, 96 + 34, pw - 32);
-        }
-        var maxW = W - 150, fontSize = 50, lines = [];
-        while (fontSize >= 26) {
-          ctx.font = imgFontStr(600, fontSize);
-          lines = wrapLines(ctx, cap.t, maxW);
-          if (lines.length * fontSize * 1.55 <= 560) break;
-          fontSize -= 3;
-        }
-        var lh = fontSize * 1.55, blockH = lines.length * lh;
-        var y0 = 230 + Math.max(0, (560 - blockH) / 2) + lh / 2;
-        ctx.fillStyle = "#23201b";
-        lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, y0 + i * lh, maxW); });
-        ctx.font = "700 28px 'Baloo Da 2', 'Hind Siliguri', sans-serif";
-        ctx.fillStyle = "#8a7f6b";
-        ctx.fillText("ST Caption BD", W / 2, H - 94);
-        ctx.font = "500 24px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-        ctx.fillText("পৃষ্ঠা " + bn(pageNo), W / 2, H - 58);
-        return cv;
-      }
-      function canvasJpeg(cv) {
-        var bin = atob(cv.toDataURL("image/jpeg", 0.85).split(",")[1]);
-        var arr = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        return arr;
-      }
-      function buildPdfBlob(canvases) {
-        var enc = new TextEncoder();
-        var parts = [], offsets = [], total = 0;
-        function push(data) {
-          var b = typeof data === "string" ? enc.encode(data) : data;
-          parts.push(b); total += b.length;
-        }
-        function obj(num, body) { offsets[num] = total; push(num + " 0 obj\n" + body + "\nendobj\n"); }
-        push("%PDF-1.4\n");
-        var n = canvases.length, kids = [], i;
-        for (i = 0; i < n; i++) kids.push((3 + i * 3) + " 0 R");
-        obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
-        obj(2, "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>");
-        canvases.forEach(function (cv, idx) {
-          var pageNum = 3 + idx * 3, contNum = pageNum + 1, imgNum = pageNum + 2;
-          var W = Math.round(cv.width * 0.8), H = Math.round(cv.height * 0.8);
-          obj(pageNum, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /XObject << /Im" + idx + " " + imgNum + " 0 R >> >> /Contents " + contNum + " 0 R >>");
-          var stream = "q " + W + " 0 0 " + H + " 0 0 cm /Im" + idx + " Do Q";
-          offsets[contNum] = total;
-          push(contNum + " 0 obj\n<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream\nendobj\n");
-          var jpg = canvasJpeg(cv);
-          offsets[imgNum] = total;
-          push(imgNum + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + cv.width + " /Height " + cv.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.length + " >>\nstream\n");
-          push(jpg);
-          push("\nendstream\nendobj\n");
-        });
-        var xrefPos = total, maxObj = 2 + n * 3;
-        var xref = "xref\n0 " + (maxObj + 1) + "\n0000000000 65535 f \n";
-        for (var k = 1; k <= maxObj; k++) {
-          var off = String(offsets[k] || 0);
-          while (off.length < 10) off = "0" + off;
-          xref += off + " 00000 n \n";
-        }
-        push(xref + "trailer\n<< /Size " + (maxObj + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
-        return new Blob(parts, { type: "application/pdf" });
-      }
-      var bookBtn = document.getElementById("book-download");
-      if (bookBtn) bookBtn.addEventListener("click", function () {
-        var caps = bookCaps().slice(0, 40);
-        if (!caps.length) { showToast("আগে প্রিয় বা সংগ্রহে ক্যাপশন যোগ করুন"); return; }
-        var titleEl = document.getElementById("book-title");
-        var title = (titleEl && titleEl.value || "").trim() || "আমার প্রিয় ক্যাপশন";
-        bookBtn.disabled = true;
-        showToast("বই তৈরি হচ্ছে… একটু অপেক্ষা করুন");
-        setTimeout(function () {
-          try {
-            var pages = [bookCoverCanvas(title)];
-            caps.forEach(function (cap, i) { pages.push(bookPageCanvas(cap, i + 1)); });
-            var blob = buildPdfBlob(pages);
-            var a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "st-caption-book.pdf";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-            showToast("ক্যাপশন বই ডাউনলোড হচ্ছে 📕");
-          } catch (e) {
-            showToast("বই তৈরি করা যায়নি — আবার চেষ্টা করুন");
-          }
-          bookBtn.disabled = false;
-        }, 60);
-      });
-      paintBookCount();
 
       /* ============================================================
          Language switcher — 15 languages. The whole interface and
