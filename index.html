@@ -175,588 +175,6 @@
       .hero-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; color: var(--ink-soft); font-size: 15px; }
       .hero-stats b { color: var(--ink); font-size: 19px; }
 
-      /* ---------- Caption of the day ---------- */
-      .today-box { margin-top: 26px; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 16px 6px; box-shadow: var(--shadow); }
-      .today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-      .today-date { background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 4px 13px; }
-      .today-box .card { box-shadow: none; border: none; padding-left: 0; padding-right: 0; }
-
-      /* ---------- Name field + mood finder ---------- */
-      .name-row { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-bottom: 10px; }
-      .name-row label { font-weight: 700; font-size: 15.5px; }
-      .name-row input {
-        flex: 1; min-width: 150px; padding: 10px 14px; font: inherit; font-size: 16px;
-        border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink);
-      }
-      .name-row input:focus { border-color: var(--accent); outline: none; }
-      .name-hint { flex-basis: 100%; color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; }
-      .mood-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-      .mood-label { font-weight: 700; font-size: 15.5px; }
-      .mood-btn {
-        font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
-        background: var(--card); color: var(--ink); border: 1.5px solid var(--line);
-        border-radius: 999px; padding: 7px 14px; box-shadow: var(--shadow);
-      }
-      .mood-btn:active { transform: scale(.95); border-color: var(--accent); }
-
-      /* ---------- Search + tools ---------- */
-      .tools { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 14px 0 10px; }
-      .search-row { display: flex; gap: 10px; }
-      .search-box { position: relative; flex: 1; }
-      .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--ink-soft); pointer-events: none; }
-      .search-box input {
-        width: 100%; padding: 13px 16px 13px 44px; border-radius: 12px;
-        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-        font: inherit; font-size: 16px; outline: none;
-      }
-      .search-box input:focus { border-color: var(--accent); }
-      .btn-random {
-        border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink);
-        border-radius: 12px; padding: 0 18px; font: inherit; font-weight: 600; font-size: 15px;
-        cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
-      }
-      .btn-random svg { width: 18px; height: 18px; }
-      .btn-random:active { transform: scale(.97); }
-
-      /* ---------- Category section headings ---------- */
-      .cat-head { margin: 26px 2px 0; font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 22px; font-weight: 700; }
-
-      .chips { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 12px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-      .chips::-webkit-scrollbar { display: none; }
-      .chip {
-        border: 1.5px solid var(--chip-line); background: var(--chip-bg); color: var(--ink);
-        border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 15px; font-weight: 500;
-        cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-        flex: none; white-space: nowrap;
-      }
-      .chip-all { position: sticky; left: 0; z-index: 2; font-weight: 700; box-shadow: 3px 0 8px rgba(90, 64, 20, .12); }
-      .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--accent)); flex: none; }
-      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-      .chip:active { transform: scale(.97); }
-
-      /* ---------- Category cards (2-column grid) ---------- */
-      .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
-      @media (min-width: 820px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
-      .cat-card {
-        background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
-        box-shadow: var(--shadow); padding: 24px 12px 18px; cursor: pointer; font: inherit;
-        color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 6px;
-        text-align: center;
-      }
-      .cat-card .cat-icon { font-size: 52px; line-height: 1.15; }
-      .cat-card .cat-name { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 19px; font-weight: 700; line-height: 1.3; }
-      .cat-card .cat-count { font-size: 13.5px; color: var(--ink-soft); }
-      .cat-card[aria-pressed="true"] { border-color: var(--accent); background: var(--bg-soft); }
-      .cat-card:active { transform: scale(.97); }
-
-      /* ---------- Grid / cards ---------- */
-      .result-line { margin: 18px 2px 12px; color: var(--ink-soft); font-size: 15px; }
-      .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-      @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-      .card {
-        position: relative;
-        background: linear-gradient(180deg, var(--card-hi, #ffffff) 0%, var(--c-tint, var(--bg-soft)) 100%);
-        border: 1px solid var(--line); border-radius: 14px;
-        padding: 20px 18px 14px; box-shadow: var(--shadow);
-        display: flex; flex-direction: column; gap: 12px;
-      }
-      .card.flash { outline: 3px solid var(--accent); outline-offset: 2px; }
-      /* Thin accent bar in the card's category colour along the top edge */
-      .card::before, .gen-card::before {
-        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
-        background: var(--c, var(--accent)); border-radius: 14px 14px 0 0;
-        pointer-events: none;
-      }
-      .tag {
-        align-self: center; font-size: 13px; font-weight: 600;
-        padding: 3px 11px; border-radius: 999px; color: #fff; background: var(--c);
-      }
-      .cap-text { font-size: 19px; font-weight: 500; line-height: 1.65; margin: 0; flex: 1; text-align: center; color: #0e2a3f; }
-      .share-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 9px; border-top: 1px dashed var(--line); padding-top: 14px; }
-      .share-label { font-weight: 700; font-size: 15px; letter-spacing: .04em; color: var(--ink-soft); }
-      .circle-btn {
-        width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
-        display: inline-flex; align-items: center; justify-content: center; text-decoration: none; flex: none;
-      }
-      .circle-btn svg { width: 23px; height: 23px; fill: #fff; }
-      .circle-btn.fb { background: #1877f2; }
-      .circle-btn.wa { background: #25d366; }
-      .circle-btn.x { background: #1d9bf0; }
-      .circle-btn:active { transform: scale(.93); }
-      .btn-copy-big {
-        background: #0277bd; color: #fff; border: none; border-radius: 8px;
-        padding: 11px 24px; font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .05em;
-        cursor: pointer; flex: none;
-      }
-      .btn-copy-big:active { transform: scale(.96); }
-      .card-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-      .act {
-        border: 1px solid var(--line); background: transparent; color: var(--ink);
-        border-radius: 9px; padding: 8px 13px; font: inherit; font-size: 14.5px; font-weight: 600;
-        cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-      }
-      .act svg { width: 16px; height: 16px; flex: none; }
-      .act.copy { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-      .act.gsc-big {
-        background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
-        font-size: 16.5px; font-weight: 700; padding: 13px 20px; border-radius: 12px;
-      }
-      /* Listen (voice) button: navy pill with a red speaker badge — instantly
-         recognisable as the voice button among the plain outline actions. */
-      .act.listen {
-        background: #0e2a3f; border-color: #0e2a3f; color: #fff;
-        border-radius: 999px; padding: 7px 15px 7px 8px; gap: 8px;
-        box-shadow: 0 2px 8px rgba(14, 42, 63, .28);
-      }
-      .act.listen .spk-badge {
-        width: 25px; height: 25px; border-radius: 50%; background: var(--accent); color: #fff;
-        display: inline-flex; align-items: center; justify-content: center; flex: none;
-      }
-      .act.listen .spk-badge svg { width: 14px; height: 14px; }
-      .act.listen.playing { background: var(--accent); border-color: var(--accent); }
-      .act.listen.playing .spk-badge { background: #fff; color: var(--accent); }
-      .act.listen.playing .spk-wave { animation: spkPulse 1s ease-in-out infinite; }
-      @keyframes spkPulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
-      @media (prefers-reduced-motion: reduce) { .act.listen.playing .spk-wave { animation: none; } }
-      .act:active { transform: scale(.96); }
-      .act.fav[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-      .act.fav[aria-pressed="true"] svg { fill: var(--accent); }
-      .empty { text-align: center; color: var(--ink-soft); padding: 48px 16px; font-size: 17px; }
-
-      /* ---------- Composer ---------- */
-      .composer { margin-top: 44px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-      .composer h2 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; margin: 0 0 6px; font-size: 24px; font-weight: 700; }
-      .composer p { margin: 0 0 14px; color: var(--ink-soft); font-size: 15.5px; }
-      .composer textarea {
-        width: 100%; min-height: 96px; resize: vertical; border-radius: 12px;
-        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-        font: inherit; font-size: 17px; padding: 13px 15px; outline: none;
-      }
-      .composer textarea:focus { border-color: var(--accent); }
-      .composer .card-actions { border-top: none; padding-top: 12px; }
-      .char-count { margin-left: auto; color: var(--ink-soft); font-size: 14px; align-self: center; }
-
-      /* ---------- Composer: translation ---------- */
-      .translation { margin-top: 16px; border: 1.5px dashed var(--line); border-radius: 12px; padding: 14px 15px 4px; background: var(--card); }
-      .trans-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 6px; }
-      .trans-label { font-weight: 700; font-size: 14px; letter-spacing: .02em; color: var(--accent); }
-      .trans-note { font-size: 13.5px; color: var(--ink-soft); }
-      .trans-text { margin: 0; font-size: 17px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; min-height: 27px; }
-      .trans-text.loading { color: var(--ink-soft); font-size: 15.5px; }
-      .translation .card-actions { padding-top: 12px; }
-      .act[disabled] { opacity: .45; pointer-events: none; }
-
-      /* ---------- Submit a caption + Admin ---------- */
-      .field { margin-bottom: 12px; }
-      .field label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 5px; }
-      .field input, .field select {
-        width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line);
-        background: var(--card); color: var(--ink); font: inherit; font-size: 16px; outline: none;
-      }
-      .field input:focus, .field select:focus { border-color: var(--accent); }
-      .submit-ok { margin: 12px 0 0; color: #1f8a70; font-weight: 600; font-size: 15.5px; }
-      .submit-note { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-soft); }
-      .admin-link {
-        background: none; border: none; color: var(--ink-soft); font: inherit; font-size: 14.5px;
-        cursor: pointer; text-decoration: underline; margin-top: 10px; padding: 4px 8px;
-      }
-      .post-banner {
-        margin-top: 10px; background: var(--bg-soft); border: 1.5px solid var(--accent);
-        border-radius: 14px; padding: 16px 18px; display: flex; align-items: center;
-        gap: 14px; flex-wrap: wrap; box-shadow: var(--shadow);
-      }
-      .post-banner p { margin: 0; flex: 1 1 260px; font-size: 17.5px; font-weight: 600; line-height: 1.55; }
-      .btn-post {
-        border: none; background: var(--accent); color: var(--accent-ink);
-        border-radius: 11px; padding: 12px 26px; font: inherit; font-weight: 700; font-size: 16.5px;
-        cursor: pointer; white-space: nowrap; flex: none;
-      }
-      .btn-post:active { transform: scale(.96); }
-      .topbar { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; flex-wrap: wrap; gap: 8px; }
-      .top-right { margin-inline-start: auto; }
-      .brand { display: inline-flex; align-items: center; gap: 10px; }
-      .brand img { width: 38px; height: 38px; border-radius: 9px; display: block; }
-      .brand-name { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 21px; font-weight: 800; line-height: 1; letter-spacing: .01em; }
-      .brand-name .bd { color: var(--accent); }
-      .admin-top {
-        background: none; border: none; color: var(--ink-soft); font: inherit; font-size: 13.5px;
-        cursor: pointer; text-decoration: underline; padding: 4px 6px;
-      }
-      .top-actions {
-        display: inline-flex; align-items: stretch; flex: none;
-        border: 1.5px solid var(--line); border-radius: 999px;
-        background: var(--card); overflow: hidden;
-      }
-      .top-actions button {
-        background: none; border: none; font: inherit; font-size: 13.5px; line-height: 1.25;
-        cursor: pointer; padding: 7px 12px; white-space: nowrap;
-        display: inline-flex; align-items: center; gap: 6px;
-      }
-      .top-actions button:active { opacity: .6; }
-      .top-actions .support-top { color: var(--accent); font-weight: 700; }
-      .top-actions .support-top svg { flex: none; }
-      .top-actions .admin-top {
-        color: var(--ink-soft); text-decoration: none;
-        border-left: 1.5px solid var(--line); padding: 7px 12px;
-      }
-      @media (max-width: 480px) {
-        .brand img { width: 30px; height: 30px; }
-        .brand { gap: 7px; }
-        .brand-name { font-size: 17px; }
-        .top-actions button { padding: 6px 8px; font-size: 12px; gap: 4px; }
-        .top-actions .admin-top { padding: 6px 8px; }
-      }
-      .modal-overlay {
-        position: fixed; inset: 0; background: rgba(0, 0, 0, .55); z-index: 60;
-        display: flex; align-items: center; justify-content: center; padding: 16px;
-      }
-      .modal-box {
-        background: var(--card); color: var(--ink); border-radius: 16px; padding: 24px;
-        width: 100%; max-width: 380px; box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
-      }
-      .modal-box h3 { margin: 0 0 6px; font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 22px; font-weight: 700; }
-      .modal-box p { margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; }
-      .pin-error { color: #c0392b; font-weight: 600; font-size: 14.5px; margin: 8px 0 0; }
-      .admin-panel { margin-top: 44px; background: var(--bg-soft); border: 1.5px solid var(--accent); border-radius: 16px; padding: 22px; }
-      .admin-panel h2 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; margin: 0 0 6px; font-size: 24px; font-weight: 700; }
-      .admin-panel .admin-sub { margin: 0 0 8px; color: var(--ink-soft); font-size: 15.5px; }
-      .admin-h3 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 19px; font-weight: 700; margin: 22px 0 10px; }
-      .admin-empty { color: var(--ink-soft); font-size: 15px; margin: 0 0 6px; }
-      .pend-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
-      .pend-text { font-size: 17.5px; line-height: 1.6; margin: 0; white-space: pre-wrap; word-break: break-word; }
-      .pend-meta { color: var(--ink-soft); font-size: 14px; margin-top: 6px; }
-      .pend-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-      /* Site notice banner (admin-set, dismissible) */
-      .site-notice { display: flex; align-items: flex-start; gap: 10px; background: var(--ink); color: var(--bg); border-radius: 12px; padding: 12px 14px; margin: 14px 0 4px; box-shadow: var(--shadow); }
-      .site-notice[hidden] { display: none; }
-      .sn-icon { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--bg); }
-      .sn-icon svg { width: 100%; height: 100%; display: block; }
-      .sn-text { flex: 1; margin: 0; font-size: 15.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
-      .sn-close { flex: none; border: 1.5px solid currentColor; background: transparent; color: inherit; border-radius: 999px; width: 30px; height: 30px; font-size: 14px; line-height: 1; cursor: pointer; }
-      .sn-close:active { transform: scale(.94); }
-      /* Bulk approval bar + per-item select */
-      .bulk-bar { background: var(--card); border: 1.5px dashed var(--chip-line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
-      .bulk-bar[hidden] { display: none; }
-      .bulk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-      .bulk-all { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; cursor: pointer; }
-      .bulk-all input, .pend-check input { width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; }
-      .bulk-count { color: var(--ink-soft); font-size: 14px; }
-      .bulk-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      .pend-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-soft); cursor: pointer; margin-bottom: 8px; }
-      /* Blocked-word warning on a pending item */
-      .pend-item.flagged { border-color: #c0392b; border-width: 1.5px; }
-      .flag-badge { display: block; margin-top: 10px; background: rgba(192, 57, 43, .1); border: 1px solid #c0392b; color: #c0392b; border-radius: 10px; padding: 8px 12px; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
-      /* Report button on public cards + report modal */
-      .act.report-btn { color: var(--ink-soft); }
-      .report-cap { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 15.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink) !important; }
-      .modal-box textarea { width: 100%; box-sizing: border-box; min-height: 70px; resize: vertical; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 16px; padding: 12px 14px; outline: none; }
-      .modal-box textarea:focus { border-color: var(--accent); }
-      /* Maintenance overlay */
-      .maint-overlay { position: fixed; inset: 0; z-index: 55; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 24px; }
-      .maint-overlay[hidden] { display: none; }
-      .maint-box { max-width: 420px; text-align: center; background: var(--card); border: 1.5px solid var(--accent); border-radius: 16px; padding: 30px 24px; box-shadow: var(--shadow); }
-      .maint-box .maint-icon { width: 52px; height: 52px; margin: 0 auto 12px; color: var(--accent); }
-      .maint-box .maint-icon svg { width: 100%; height: 100%; display: block; }
-      .maint-box h2 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 24px; margin: 0 0 8px; }
-      .maint-box p { color: var(--ink-soft); font-size: 16px; line-height: 1.65; margin: 0 0 18px; }
-      /* Contact message form card */
-      .msg-card { grid-column: 1 / -1; text-align: left; }
-      .msg-card .field { margin-top: 12px; }
-      .msg-card textarea { width: 100%; box-sizing: border-box; border: 1.5px solid var(--chip-line); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px; background: var(--card); color: var(--ink); min-height: 110px; resize: vertical; }
-      .msg-card textarea:focus { border-color: var(--accent); outline: none; }
-      .dup-box { margin-top: 10px; border-radius: 10px; padding: 10px 12px; font-size: 15px; line-height: 1.55; }
-      .dup-box.dup-ok { background: rgba(31, 138, 112, .12); border: 1px solid #1f8a70; }
-      .dup-box.dup-warn { background: rgba(192, 57, 43, .09); border: 1px solid #c0392b; }
-      .dup-box .dup-title { font-weight: 700; }
-      .dup-box .dup-match { display: block; margin-top: 6px; color: var(--ink-soft); white-space: pre-wrap; word-break: break-word; }
-      .dup-box .dup-see { margin-top: 8px; }
-      .act.google { color: #1a56c4; border-color: #1a56c4; }
-      .act.approve { background: #1f8a70; border-color: #1f8a70; color: #fff; }
-      .act.danger { color: #c0392b; border-color: #c0392b; }
-      .field .field-note { font-size: 13.5px; color: var(--ink-soft); margin-top: 5px; }
-      .sub-preview { margin-top: 10px; display: flex; align-items: flex-start; gap: 12px; }
-      .sub-preview img { width: 110px; height: 110px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
-      .cap-img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 10px; display: block; }
-      .pend-img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 10px; }
-
-      /* ---------- Admin tabs / stats / ads / direct post ---------- */
-      .admin-tabs { display: flex; flex-wrap: nowrap; gap: 8px; margin: 16px 0 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-      .admin-tabs::-webkit-scrollbar { display: none; }
-      .atab { flex: none; border: 1.5px solid var(--chip-line); background: var(--chip-bg); color: var(--ink); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-      .atab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-      .atab:active { transform: scale(.97); }
-      .atab-panel { padding-top: 4px; }
-      .admin-panel textarea { width: 100%; min-height: 84px; resize: vertical; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 16px; padding: 12px 14px; outline: none; }
-      .admin-panel textarea:focus { border-color: var(--accent); }
-      .stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 6px; }
-      @media (min-width: 760px) { .stat-cards { grid-template-columns: repeat(4, 1fr); } }
-      .stat-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 14px; text-align: center; box-shadow: var(--shadow); }
-      .stat-num { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 30px; font-weight: 800; line-height: 1.15; color: var(--accent); }
-      .stat-label { color: var(--ink-soft); font-size: 14.5px; margin-top: 2px; }
-      .stat-list { margin: 0 0 8px; padding-left: 22px; }
-      .stat-list li { margin-bottom: 7px; font-size: 16px; line-height: 1.5; overflow-wrap: break-word; }
-      .stat-list .stat-views { color: var(--ink-soft); font-size: 14px; white-space: nowrap; }
-      .ad-slot { margin: 16px 0 2px; }
-      .ad-slot-mid { grid-column: 1 / -1; margin: 0; }
-      .toggle-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-      .toggle-state { font-weight: 700; font-size: 15.5px; }
-
-      /* ---------- Trending ---------- */
-      .trend { margin-top: 28px; }
-      .trend-h { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 24px; font-weight: 700; margin: 0 0 4px; }
-      .trend-sub { margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; }
-
-      /* ---------- Admin category manager ---------- */
-      .cat-admin-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
-      .cat-admin-row .ca-icon { font-size: 24px; line-height: 1; }
-      .cat-admin-row .ca-name { font-weight: 600; font-size: 16.5px; }
-      .cat-admin-row .ca-tag { font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; color: #fff; }
-      .cat-admin-row .ca-count { color: var(--ink-soft); font-size: 13.5px; }
-      .cat-admin-row .ca-sp { flex: 1; }
-      .cat-admin-row.is-hidden-cat { opacity: .55; }
-      .cat-admin-row input.ca-edit { flex: 1 1 160px; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 16px; outline: none; }
-      .cat-admin-row input.ca-edit:focus { border-color: var(--accent); }
-
-      footer { margin-top: 40px; text-align: center; color: var(--ink-soft); font-size: 14.5px; }
-
-      /* ---------- Privacy policy ---------- */
-      .privacy { margin-top: 44px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-align: left; }
-      .privacy h2 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; margin: 0 0 4px; font-size: 24px; font-weight: 700; }
-      .privacy .updated { margin: 0 0 16px; color: var(--ink-soft); font-size: 14.5px; }
-      .privacy h3 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 18.5px; font-weight: 700; margin: 20px 0 6px; }
-      .privacy p, .privacy li { font-size: 15.5px; line-height: 1.75; }
-      .privacy p { margin: 0 0 10px; }
-      .privacy ul { margin: 0 0 10px; padding-left: 22px; }
-      .privacy li { margin-bottom: 5px; }
-      .privacy a { color: var(--accent); font-weight: 600; }
-      .footer-links { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; }
-
-      /* ---------- FAQ (above footer) ---------- */
-      .faq { margin-top: 44px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; text-align: left; box-shadow: var(--shadow); }
-      .faq-head { background: #0e2a3f; color: #fff; padding: 15px 20px; }
-      .faq-head h2 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; margin: 0; font-size: 22px; font-weight: 700; color: #fff; }
-      .faq-head p { margin: 3px 0 0; color: rgba(255, 255, 255, .82); font-size: 14px; line-height: 1.55; }
-      .faq-item { padding: 16px 20px 6px; }
-      .faq-item + .faq-item { border-top: 1px solid var(--line); }
-      .faq-item h3 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 18px; font-weight: 700; margin: 0 0 5px; display: flex; align-items: flex-start; gap: 9px; }
-      .faq-item h3 .faq-q {
-        flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%;
-        background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; line-height: 1;
-        display: inline-flex; align-items: center; justify-content: center;
-      }
-      .faq-item p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }
-
-      /* ---------- Admin Panel (separate full-page view) ---------- */
-      body.admin-open .wrap > *:not(.topbar):not(#admin-panel) { display: none !important; }
-      body.admin-open .admin-panel { margin-top: 18px; }
-      .admin-menu { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0 4px; }
-      @media (min-width: 640px) { .admin-menu { grid-template-columns: 1fr 1fr; } }
-      .admin-menu-btn {
-        display: flex; align-items: center; gap: 12px; text-align: left;
-        background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
-        padding: 15px 16px; font: inherit; color: var(--ink); cursor: pointer; box-shadow: var(--shadow);
-      }
-      .admin-menu-btn:active { transform: scale(.98); }
-      .admin-menu-btn .amb-main { flex: 1; min-width: 0; }
-      .admin-menu-btn .amb-title { display: block; font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 18.5px; font-weight: 700; line-height: 1.3; }
-      .admin-menu-btn .amb-sub { display: block; color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; margin-top: 2px; }
-      .admin-menu-btn .amb-arrow { font-size: 20px; color: var(--ink-soft); flex: none; }
-      .admin-menu-btn .amb-badge {
-        flex: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
-        min-width: 26px; height: 26px; border-radius: 999px; padding: 0 7px;
-        display: inline-flex; align-items: center; justify-content: center;
-      }
-      .admin-page-back { margin-bottom: 6px; }
-      .admin-home-row { margin-top: 20px; }
-
-      /* Admin dashboard: header band + summary cards + menu icons */
-      .admin-head {
-        display: flex; align-items: center; gap: 14px;
-        background: #0e2a3f; color: #fff; border-radius: 14px;
-        padding: 18px; margin: 14px 0; box-shadow: var(--shadow);
-      }
-      .admin-head-logo {
-        flex: none; width: 52px; height: 52px; border-radius: 12px;
-        background: var(--accent); color: #fff;
-        display: flex; align-items: center; justify-content: center;
-        font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 23px; font-weight: 800; letter-spacing: .5px;
-      }
-      .admin-head-text { min-width: 0; }
-      .admin-head-text h2 { margin: 0; font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 22px; font-weight: 800; line-height: 1.3; color: #fff; }
-      .admin-head-text p { margin: 3px 0 0; font-size: 14px; color: rgba(255, 255, 255, .8); line-height: 1.45; }
-      .menu-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 4px; }
-      .msum-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 6px 11px; text-align: center; box-shadow: var(--shadow); }
-      .msum-num { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 25px; font-weight: 800; line-height: 1.15; color: var(--accent); }
-      .msum-label { color: var(--ink-soft); font-size: 13px; margin-top: 2px; line-height: 1.35; }
-      .admin-menu-btn .amb-icon {
-        flex: none; width: 46px; height: 46px; border-radius: 12px;
-        background: var(--bg-soft); color: var(--accent);
-        display: flex; align-items: center; justify-content: center;
-      }
-      .admin-menu-btn .amb-icon svg { width: 23px; height: 23px; }
-
-      /* ---------- Support Center (separate full-page view) ---------- */
-      body.support-open .wrap > *:not(.topbar):not(#contact-view) { display: none !important; }
-      .support-page { margin-top: 18px; }
-
-      /* ---------- Composer (separate full-page view) ---------- */
-      body.composer-open .wrap > *:not(.topbar):not(#composer-view) { display: none !important; }
-      body.composer-open #composer-view { margin-top: 18px; }
-      #composer-view .btn-back { margin-bottom: 16px; }
-      #composer-view h2:focus { outline: none; }
-
-      /* ---------- Submit form (separate full-page view) ---------- */
-      body.submit-open .wrap > *:not(.topbar):not(#submit-section) { display: none !important; }
-      body.submit-open #submit-section { margin-top: 18px; }
-      #submit-section .btn-back { margin-bottom: 16px; }
-      #submit-h:focus { outline: none; }
-
-      /* Entry card on the home page that opens the composer page */
-      .composer-entry {
-        margin-top: 44px; display: flex; align-items: center; gap: 14px;
-        background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
-        padding: 18px; box-shadow: var(--shadow);
-      }
-      .composer-entry .ce-icon {
-        flex: none; width: 52px; height: 52px; border-radius: 14px;
-        background: #0e2a3f; color: #fff;
-        display: flex; align-items: center; justify-content: center;
-      }
-      .composer-entry .ce-icon svg { width: 26px; height: 26px; }
-      .composer-entry .ce-main { flex: 1; min-width: 0; }
-      .composer-entry h2 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; margin: 0 0 3px; font-size: 21px; font-weight: 700; }
-      .composer-entry p { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.55; }
-      .composer-entry .ce-btn {
-        flex: none; background: var(--accent); color: var(--accent-ink); border: none;
-        font: inherit; font-size: 15.5px; font-weight: 700; border-radius: 999px;
-        padding: 11px 18px; cursor: pointer; box-shadow: var(--shadow);
-        display: inline-flex; align-items: center; gap: 6px;
-      }
-      .composer-entry .ce-btn svg { width: 16px; height: 16px; flex: none; }
-      .composer-entry .ce-btn:active { transform: scale(.96); }
-      @media (max-width: 560px) {
-        .composer-entry { flex-wrap: wrap; }
-        .composer-entry .ce-btn { width: 100%; justify-content: center; }
-      }
-      .btn-back {
-        display: inline-flex; align-items: center; gap: 7px;
-        background: var(--card); border: 1.5px solid var(--line); color: var(--ink);
-        border-radius: 999px; padding: 8px 16px 8px 12px; font: inherit; font-size: 15px; font-weight: 600;
-        cursor: pointer; box-shadow: var(--shadow);
-      }
-      .btn-back svg { width: 17px; height: 17px; flex: none; }
-      .btn-back:active { transform: scale(.96); }
-      .support-head { text-align: center; margin: 24px 0 4px; }
-      .support-badge {
-        width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 50%;
-        background: var(--accent); color: #fff;
-        display: flex; align-items: center; justify-content: center;
-      }
-      .support-badge svg { width: 36px; height: 36px; }
-      .support-head h2 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 28px; font-weight: 800; margin: 0 0 6px; }
-      .support-head h2:focus { outline: none; }
-      .support-head p { margin: 0 auto; max-width: 540px; color: var(--ink-soft); font-size: 16px; }
-      .support-options { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
-      @media (min-width: 720px) { .support-options { grid-template-columns: 1fr 1fr; } }
-      .support-card {
-        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-        box-shadow: var(--shadow); padding: 22px 18px; text-align: center;
-        display: flex; flex-direction: column; align-items: center; gap: 8px;
-      }
-      .support-logo { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; flex: none; }
-      .support-logo svg { width: 31px; height: 31px; }
-      .support-logo.tg { background: #229ed9; }
-      .support-logo.tg svg { fill: currentColor; }
-      .support-logo.mail { background: var(--accent); }
-      .support-card h3 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 20px; font-weight: 700; margin: 2px 0 0; }
-      .support-card p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
-      .support-handle { font-weight: 700; color: var(--ink); font-size: 16px; overflow-wrap: anywhere; }
-      .btn-tg, .btn-mail {
-        margin-top: 6px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        border: none; border-radius: 11px; padding: 13px 22px; font: inherit; font-size: 16.5px; font-weight: 700;
-        color: #fff; cursor: pointer; text-decoration: none; width: 100%;
-      }
-      .btn-tg { background: #229ed9; }
-      .btn-mail { background: var(--accent); }
-      .btn-tg svg, .btn-mail svg { width: 19px; height: 19px; flex: none; }
-      .btn-tg:active, .btn-mail:active { transform: scale(.97); }
-      .support-topics { margin-top: 26px; }
-
-      /* ---------- Language switcher (top bar) ---------- */
-      .top-right { display: inline-flex; align-items: center; gap: 8px; flex: none; }
-      .lang-wrap { position: relative; flex: none; }
-      .lang-btn {
-        display: inline-flex; align-items: center; gap: 6px;
-        background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
-        color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700;
-        padding: 7px 12px; cursor: pointer; white-space: nowrap; box-shadow: var(--shadow);
-      }
-      .lang-btn svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
-      .lang-btn .lang-chev { width: 13px; height: 13px; color: var(--ink-soft); }
-      .lang-btn:active { transform: scale(.96); }
-      .lang-panel {
-        position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 45;
-        width: 248px; max-height: 330px; overflow-y: auto;
-        background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
-        box-shadow: 0 14px 38px rgba(0, 0, 0, .22); padding: 8px;
-      }
-      .lang-panel-h { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; font-size: 16.5px; font-weight: 700; color: var(--ink); padding: 5px 8px 9px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
-      .lang-panel-cur { display: block; font-family: "Hind Siliguri", sans-serif; font-size: 13px; font-weight: 500; color: var(--ink-soft); margin-top: 2px; }
-      .lang-panel-cur b { color: var(--accent); }
-      .lang-label-short { display: none; }
-      @media (max-width: 560px) {
-        .lang-label-full { display: none; }
-        .lang-label-short { display: inline; }
-      }
-      .lang-opt {
-        display: flex; align-items: center; gap: 9px; width: 100%;
-        background: none; border: none; border-radius: 9px; padding: 9px 10px;
-        font: inherit; font-size: 15.5px; font-weight: 600; color: var(--ink);
-        cursor: pointer; text-align: start;
-      }
-      .lang-opt:hover { background: var(--bg-soft); }
-      .lang-opt[aria-checked="true"] { background: var(--bg-soft); color: var(--accent); }
-      .lang-opt .lang-check { margin-inline-start: auto; width: 17px; height: 17px; flex: none; visibility: hidden; }
-      .lang-opt[aria-checked="true"] .lang-check { visibility: visible; }
-      @media (max-width: 480px) {
-        .lang-btn { padding: 6px 9px; font-size: 12px; gap: 4px; }
-        .lang-btn svg { width: 14px; height: 14px; }
-        .lang-panel { width: 224px; }
-      }
-
-      /* ---------- Seasonal / festival captions ---------- */
-      .season-box {
-        margin-top: 26px; background: var(--card); border: 1.5px solid var(--line);
-        border-radius: 16px; padding: 18px 16px 6px; box-shadow: var(--shadow);
-      }
-      .season-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-      .season-ico {
-        flex: none; width: 48px; height: 48px; border-radius: 13px;
-        background: #0e2a3f; color: #fff; font-size: 25px; line-height: 1;
-        display: flex; align-items: center; justify-content: center;
-      }
-      .season-head .trend-h { margin: 0; }
-      .season-pill {
-        margin-inline-start: auto; background: var(--accent); color: #fff;
-        font-weight: 700; font-size: 13.5px; border-radius: 999px; padding: 4px 13px;
-      }
-      .season-box .grid { margin-top: 6px; }
-      .season-box .card { box-shadow: none; }
-
-      /* ---------- Best of the week ---------- */
-      .week-box { margin-top: 28px; }
-      .rank-badge {
-        position: absolute; top: -10px; inset-inline-start: 14px; z-index: 2;
-        background: #0e2a3f; color: #fff; font-size: 13px; font-weight: 700;
-        border-radius: 999px; padding: 3px 12px; box-shadow: var(--shadow);
-      }
-      .week-box .grid > div { position: relative; margin-top: 10px; }
-      .week-box .card { position: relative; }
-
-      /* ---------- Vote + hashtag buttons on cards ---------- */
-      .act.vote-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: rgba(200, 64, 31, .08); }
-      .act.vote-btn[aria-pressed="true"] svg { fill: var(--accent); }
-      .act.vote-btn .vote-num { font-weight: 700; }
       .act[aria-pressed="true"].hash-btn { color: var(--accent); border-color: var(--accent); background: rgba(200, 64, 31, .08); }
 
       /* ---------- Composer: translation direction switch ---------- */
@@ -897,13 +315,6 @@
         padding: 18px 16px 12px; box-shadow: var(--shadow);
         display: flex; flex-direction: column; gap: 12px;
       }
-      .today-box .card { box-shadow: none; border: none; padding-left: 0; padding-right: 0; }
-      .strend-box {
-        margin-top: 18px; background: var(--card); border: 1.5px solid var(--line);
-        border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
-      }
-      .strend-terms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      .strend-terms .chip .cnt { color: var(--accent); font-weight: 700; }
       .act.coll-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: rgba(200, 64, 31, .08); }
 
       /* ---------- Toast ---------- */
@@ -1233,30 +644,6 @@
         <p class="zone-sub">নিজের নামে ক্যাপশন সাজানো, ক্যাপশন জেনারেটর আর স্ট্যাটাস মেকার — সব টুলস এখানে, একের পর এক।</p>
       </div>
 
-      <section class="season-box" id="new-section" hidden aria-labelledby="new-h">
-        <div class="season-head">
-          <span class="season-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
-          <div>
-            <h2 class="trend-h" id="new-h">নতুন ক্যাপশন এসেছে!</h2>
-            <p class="trend-sub" style="margin: 0;">আপনার শেষবার আসার পর প্রকাশিত নতুন ক্যাপশনগুলো।</p>
-          </div>
-          <span class="season-pill" id="new-pill">০টি নতুন</span>
-        </div>
-        <div class="grid" id="new-grid"></div>
-        <div class="card-actions" id="new-follow-row" style="justify-content: flex-start; padding: 10px 0 12px;" hidden>
-          <button class="act copy" type="button" id="new-follow-btn">🔔 ফলো করুন — নতুন ক্যাপশন এলেই জানতে পারবেন</button>
-        </div>
-      </section>
-
-      <section class="today-box" id="today-section" aria-labelledby="today-h">
-        <div class="today-head">
-          <h2 class="trend-h" id="today-h">আজকের ক্যাপশন</h2>
-          <span class="today-date" id="today-date"></span>
-        </div>
-        <p class="trend-sub">প্রতিদিন তারিখ অনুযায়ী নতুন একটা ক্যাপশন — আজকেরটা নিচে দেওয়া হলো।</p>
-        <div id="today-card"></div>
-      </section>
-
       <div class="name-mood-box">
         <div class="name-row">
           <label for="user-name">তোমার নাম লেখো</label>
@@ -1306,12 +693,6 @@
         </p>
       </section>
 
-      <section class="week-box" id="week-section" hidden aria-labelledby="week-h">
-        <h2 class="trend-h" id="week-h">🏆 সপ্তাহের সেরা ক্যাপশন</h2>
-        <p class="trend-sub">এই সপ্তাহে দর্শকদের সবচেয়ে বেশি ভোট পাওয়া ক্যাপশন — পছন্দের ক্যাপশনে ❤️ ভোট দিন, সেরার তালিকায় তুলে দিন।</p>
-        <div class="grid" id="week-grid"></div>
-      </section>
-
       <section class="composer" id="collection-section" aria-labelledby="collection-h">
         <div class="sec-head">
           <span class="sec-ico" aria-hidden="true">📚</span>
@@ -1334,45 +715,6 @@
           </button>
           <button class="act danger" type="button" id="coll-clear">সব মুছুন</button>
         </div>
-      </section>
-
-      <section class="today-box" id="greet-section" hidden aria-labelledby="greet-h">
-        <div class="today-head">
-          <h2 class="trend-h" id="greet-h">শুভ সকাল</h2>
-          <span class="today-date" id="greet-pill"></span>
-        </div>
-        <p class="trend-sub" id="greet-sub">সময় অনুযায়ী বেছে নেওয়া শুভেচ্ছা ক্যাপশন।</p>
-        <div id="greet-card"></div>
-      </section>
-
-      <section class="season-box" id="season-section" hidden aria-labelledby="season-h">
-        <div class="season-head">
-          <span class="season-ico" id="season-icon" aria-hidden="true">🎉</span>
-          <div>
-            <h2 class="trend-h" id="season-h">উৎসবের ক্যাপশন</h2>
-            <p class="trend-sub" style="margin: 0;">এই সময়ের জন্য বেছে নেওয়া বিশেষ ক্যাপশন।</p>
-          </div>
-          <span class="season-pill" id="season-pill"></span>
-        </div>
-        <div class="grid" id="season-grid"></div>
-      </section>
-
-      <section class="strend-box" id="strend-section" hidden aria-labelledby="strend-h">
-        <h2 class="trend-h" id="strend-h" style="font-size: 20px; margin: 0;">🔥 এখন সবাই যা খুঁজছে</h2>
-        <p class="trend-sub" style="margin: 4px 0 0;">সাইটে সবচেয়ে বেশি খোঁজা শব্দগুলো — যেকোনোটায় চাপ দিলেই সেই ক্যাপশনগুলো দেখা যাবে।</p>
-        <div class="strend-terms" id="strend-terms"></div>
-      </section>
-
-      <section class="week-box" id="shared-section" hidden aria-labelledby="shared-h">
-        <h2 class="trend-h" id="shared-h">🔥 সবচেয়ে বেশি শেয়ার</h2>
-        <p class="trend-sub">দর্শকরা যে ক্যাপশনগুলো সবচেয়ে বেশি শেয়ার করেছেন — আসল শেয়ারের সংখ্যা অনুযায়ী সাজানো লিডারবোর্ড।</p>
-        <div class="grid" id="shared-grid"></div>
-      </section>
-
-      <section class="week-box" id="pick-section" hidden aria-labelledby="pick-h">
-        <h2 class="trend-h" id="pick-h">⭐ এডমিনের পছন্দ</h2>
-        <p class="trend-sub">সাইটের এডমিন নিজে বেছে দেওয়া বিশেষ ক্যাপশন — এডমিনের নিজের পছন্দের সেরাটা।</p>
-        <div class="grid" id="pick-grid"></div>
       </section>
 
       <section class="composer" id="request-section" aria-labelledby="request-h">
@@ -1502,7 +844,7 @@
           </button>
           <button class="admin-menu-btn" type="button" data-nav="pick">
             <span class="amb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.9 9.4l6.5.9-4.7 4.6 1.1 6.5L12 18.3l-5.8 3.1 1.1-6.5L2.6 10.3l6.5-.9z"/></svg></span>
-            <span class="amb-main"><span class="amb-title">এডমিনের পছন্দ</span><span class="amb-sub">সপ্তাহের সেরা ক্যাপশন বেছে হোমে "এডমিনের পছন্দ"-তে দেখান</span></span>
+            <span class="amb-main"><span class="amb-title">এডমিনের পছন্দ</span><span class="amb-sub">সপ্তাহের সেরা ক্যাপশন বেছে নিন</span></span>
             <span class="amb-arrow" aria-hidden="true">›</span>
           </button>
           <button class="admin-menu-btn" type="button" data-nav="post">
@@ -1646,7 +988,7 @@
         <div class="atab-panel" id="tab-pick" hidden>
           <button class="btn-back admin-page-back" type="button" data-admin-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>ফিরে যান</button>
           <h3 class="admin-h3">এডমিনের পছন্দ — সপ্তাহের সেরা ক্যাপশন</h3>
-          <p class="admin-empty">যেকোনো ক্যাপশন বেছে "পছন্দ সেট করুন" চাপলেই সেটা হোমে "⭐ এডমিনের পছন্দ" সেকশনে সব দর্শকের সামনে দেখাবে। নতুন পছন্দ সেট করলে আগেরটা বদলে যাবে।</p>
+          <p class="admin-empty">যেকোনো ক্যাপশন বেছে "পছন্দ সেট করুন" চাপুন। নতুন পছন্দ সেট করলে আগেরটা বদলে যাবে।</p>
           <p class="admin-empty" id="pick-current">এখনো কোনো পছন্দ সেট করা হয়নি।</p>
           <div class="field">
             <label for="pick-select">ক্যাপশন বেছে নিন</label>
@@ -1656,7 +998,7 @@
             <button class="act copy" type="button" id="pick-set">⭐ পছন্দ সেট করুন</button>
             <button class="act danger" type="button" id="pick-clear">পছন্দ সরিয়ে দিন</button>
           </div>
-          <p class="submit-ok" id="pick-ok" hidden>✓ সেট হয়েছে — হোমে "এডমিনের পছন্দ"-তে দেখা যাচ্ছে।</p>
+          <p class="submit-ok" id="pick-ok" hidden>✓ সেট হয়েছে</p>
         </div>
 
         <div class="atab-panel" id="tab-post" hidden>
@@ -3371,16 +2713,6 @@
         });
         actions.appendChild(btnHash);
 
-        var btnVote = document.createElement("button");
-        btnVote.type = "button";
-        btnVote.className = "act vote-btn";
-        btnVote.setAttribute("data-vote-for", cap.id);
-        btnVote.setAttribute("aria-pressed", hasVoted(cap.id) ? "true" : "false");
-        btnVote.setAttribute("aria-label", en ? "Vote for this caption" : "এই ক্যাপশনে ভোট দিন");
-        btnVote.innerHTML = ICON_HEART + (en ? "Vote " : "ভোট ") + '<span class="vote-num" data-vote-num="' + cap.id + '">' + voteLabel(cap.id, en) + "</span>";
-        btnVote.addEventListener("click", function () { castVote(cap, btnVote); });
-        actions.appendChild(btnVote);
-
         var btnSpeak = document.createElement("button");
         btnSpeak.type = "button";
         btnSpeak.className = "act listen" + (speakingId === cap.id ? " playing" : "");
@@ -3452,128 +2784,6 @@
       Array.prototype.forEach.call(document.querySelectorAll(".mood-btn"), function (b) {
         b.addEventListener("click", function () { pickCategory("bn", b.getAttribute("data-mood")); });
       });
-
-      /* ---------- Caption of the day: rotates through all captions by Dhaka date ---------- */
-      var BN_MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
-      function renderToday() {
-        var box = document.getElementById("today-card");
-        if (!box || !ALL_CAPTIONS.length) return;
-        var key = dhakaDateKey(); /* YYYY-MM-DD in Asia/Dhaka */
-        var p = key.split("-");
-        var dayNum = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
-        var cap = ALL_CAPTIONS[dayNum % ALL_CAPTIONS.length];
-        var dateEl = document.getElementById("today-date");
-        if (dateEl) dateEl.textContent = bn(+p[2]) + " " + BN_MONTHS[+p[1] - 1] + " " + bn(+p[0]);
-        box.innerHTML = "";
-        var card = buildCard(cap);
-        card.id = "today-" + cap.id;
-        box.appendChild(card);
-        i18nRefresh(box);
-      }
-      renderToday();
-
-      /* ============================================================
-         Seasonal / festival captions — shown automatically when the
-         Dhaka date falls in a festival or season window; the section
-         stays hidden the rest of the year. Eid dates shift every year,
-         so they are tabled per year (lunar calendar, ± a few days).
-         ============================================================ */
-      function inWin(m, d, m1, d1, m2, d2) {
-        var v = m * 100 + d;
-        return v >= m1 * 100 + d1 && v <= m2 * 100 + d2;
-      }
-      var SEASONS = [
-        { id: "eid-fitr", name: "ঈদুল ফিতরের ক্যাপশন", pill: "ঈদ মোবারক 🌙", icon: "🌙", cats: ["islamic", "greetings"],
-          when: function (y, m, d) { var t = { 2025: [3, 31], 2026: [3, 20], 2027: [3, 10], 2028: [2, 28], 2029: [2, 18] }[y]; if (!t) return false; var v = m * 100 + d, c = t[0] * 100 + t[1]; return v >= c - 6 && v <= c + 4; },
-          caps: [
-            { c: "islamic", t: "ঈদ মোবারক! তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম — সবার ঈদ হোক আনন্দে ভরা।" },
-            { c: "greetings", t: "এক মাস সিয়ামের পর এলো খুশির ঈদ — প্রিয়জনদের সাথে কাটুক সুন্দর সময়। ঈদ মোবারক!" },
-            { c: "islamic", t: "ঈদের দিনের সবচেয়ে সুন্দর পোশাক হলো হাসিমুখ — সবাইকে ঈদ মোবারক।" }
-          ] },
-        { id: "eid-adha", name: "ঈদুল আজহার ক্যাপশন", pill: "ঈদ মোবারক 🐄", icon: "🌙", cats: ["islamic", "greetings"],
-          when: function (y, m, d) { var t = { 2025: [6, 7], 2026: [5, 27], 2027: [5, 16], 2028: [5, 5], 2029: [4, 24] }[y]; if (!t) return false; var v = m * 100 + d, c = t[0] * 100 + t[1]; return v >= c - 4 && v <= c + 4; },
-          caps: [
-            { c: "islamic", t: "ঈদুল আজহা মোবারক! ত্যাগের মহিমায় উদ্ভাসিত হোক সবার জীবন।" },
-            { c: "greetings", t: "কুরবানির ঈদের শুভেচ্ছা — ভাগাভাগির আনন্দেই ঈদের আসল সুখ। ঈদ মোবারক!" }
-          ] },
-        { id: "puja", name: "দুর্গাপূজার ক্যাপশন", pill: "শারদীয় শুভেচ্ছা 🪔", icon: "🪔", cats: ["greetings", "nature"],
-          when: function (y, m, d) { var t = { 2025: [9, 28, 10, 2], 2026: [10, 16, 10, 21], 2027: [10, 6, 10, 11], 2028: [9, 25, 9, 30] }[y]; if (!t) return false; return inWin(m, d, t[0], t[1], t[2], t[3]); },
-          caps: [
-            { c: "greetings", t: "শারদীয় শুভেচ্ছা! মা দুর্গার আগমনে সবার জীবন ভরে উঠুক আনন্দ আর সমৃদ্ধিতে।" },
-            { c: "greetings", t: "ঢাকের তালে, শিউলির গন্ধে জমে উঠুক পূজার আনন্দ — সবাইকে দুর্গাপূজার শুভেচ্ছা।" }
-          ] },
-        { id: "boishakh", name: "পহেলা বৈশাখের ক্যাপশন", pill: "শুভ নববর্ষ 🎉", icon: "🎉", cats: ["greetings", "nature"],
-          when: function (y, m, d) { return m === 4 && d >= 12 && d <= 16; },
-          caps: [
-            { c: "greetings", t: "শুভ নববর্ষ ১৪৩৩! পহেলা বৈশাখের রঙে রঙিন হোক নতুন বছরটা।" },
-            { c: "greetings", t: "পুরনো সব দুঃখ ভুলে নতুন বছরে নতুন শুরু — শুভ পহেলা বৈশাখ!" },
-            { c: "nature", t: "বৈশাখী ঝড়ের মতোই আসুক জীবনে নতুন উদ্দীপনা — শুভ নববর্ষ!" }
-          ] },
-        { id: "valentine", name: "ভালোবাসা দিবসের ক্যাপশন", pill: "ভালোবাসা দিবস ❤️", icon: "❤️", cats: ["love"],
-          when: function (y, m, d) { return m === 2 && d >= 12 && d <= 15; },
-          caps: [
-            { c: "love", t: "ভালোবাসা দিবসে শুধু একটাই কথা — তুমি আমার প্রতিদিনের ভালোবাসা, শুধু আজকের নয়।" },
-            { c: "love", t: "গোলাপের দিনে গোলাপ না দিলেও চলবে, শুধু পাশে থেকো সারাজীবন। শুভ ভালোবাসা দিবস!" }
-          ] },
-        { id: "victory", name: "বিজয় দিবসের ক্যাপশন", pill: "মহান বিজয় দিবস 🇧🇩", icon: "🇧🇩", cats: ["motivation", "greetings"],
-          when: function (y, m, d) { return m === 12 && d >= 14 && d <= 17; },
-          caps: [
-            { c: "motivation", t: "মহান বিজয় দিবসের শুভেচ্ছা — লাখো শহীদের রক্তে অর্জিত আমাদের এই লাল-সবুজ পতাকা।" },
-            { c: "greetings", t: "১৬ ডিসেম্বর — গর্বের দিন, বিজয়ের দিন। সবাইকে বিজয় দিবসের শুভেচ্ছা।" }
-          ] },
-        { id: "independence", name: "স্বাধীনতা দিবসের ক্যাপশন", pill: "মহান স্বাধীনতা দিবস 🇧🇩", icon: "🇧🇩", cats: ["motivation", "greetings"],
-          when: function (y, m, d) { return m === 3 && d >= 24 && d <= 27; },
-          caps: [
-            { c: "motivation", t: "২৬ মার্চ — মহান স্বাধীনতা দিবস। শহীদদের প্রতি গভীর শ্রদ্ধা, প্রিয় মাতৃভূমিকে অসীম ভালোবাসা।" },
-            { c: "greetings", t: "স্বাধীনতা দিবসের শুভেচ্ছা — এই দেশটা আমাদের সবার, একে গড়ার দায়িত্বও আমাদের।" }
-          ] },
-        { id: "winter", name: "শীতের ক্যাপশন", pill: "শীতের আমেজ ☕", icon: "☕", cats: ["nature", "greetings"],
-          when: function (y, m, d) { return m === 12 || m === 1; },
-          caps: [
-            { c: "nature", t: "কুয়াশার চাদরে মোড়া সকাল, গরম চায়ের কাপে ধোঁয়া — শীতের এই আমেজটাই আলাদা।" },
-            { c: "nature", t: "শীত মানেই পিঠা-পুলির ধুম, খেজুরের রস আর কম্বলের নিচে অলস দুপুর।" }
-          ] },
-        { id: "monsoon", name: "বর্ষার ক্যাপশন", pill: "বর্ষার আমেজ 🌧️", icon: "🌧️", cats: ["nature", "love"],
-          when: function (y, m, d) { return (m === 6 && d >= 15) || m === 7 || m === 8; },
-          caps: [
-            { c: "nature", t: "টিনের চালে বৃষ্টির শব্দ আর জানালায় কফির কাপ — বর্ষার সন্ধ্যা মানেই অন্যরকম শান্তি।" },
-            { c: "nature", t: "আষাঢ়ের বৃষ্টি ধুয়ে দিক সব ক্লান্তি, মনটা হোক ভেজা মাটির মতো সতেজ।" }
-          ] }
-      ];
-      function currentSeason() {
-        var p = dhakaDateKey().split("-");
-        var y = +p[0], m = +p[1], d = +p[2];
-        for (var i = 0; i < SEASONS.length; i++) { if (SEASONS[i].when(y, m, d)) return SEASONS[i]; }
-        return null;
-      }
-      function renderSeasonal() {
-        var sec = document.getElementById("season-section");
-        var grid = document.getElementById("season-grid");
-        if (!sec || !grid) return;
-        var s = currentSeason();
-        if (!s) { sec.hidden = true; return; }
-        document.getElementById("season-h").textContent = s.name;
-        document.getElementById("season-icon").textContent = s.icon;
-        document.getElementById("season-pill").textContent = s.pill;
-        var picks = [];
-        s.caps.forEach(function (sc, i) {
-          picks.push({ id: "season-" + s.id + "-" + i, c: sc.c, t: sc.t, lang: "bn" });
-        });
-        var pool = capsForLang("bn");
-        for (var i = 0; i < pool.length && picks.length < 6; i++) {
-          if (s.cats.indexOf(pool[i].c) !== -1) picks.push(pool[i]);
-        }
-        grid.innerHTML = "";
-        picks.slice(0, 6).forEach(function (cap) {
-          if (!catById[cap.c]) return;
-          var card = buildCard(cap);
-          card.id = "season-card-" + cap.id;
-          grid.appendChild(card);
-        });
-        sec.hidden = grid.children.length === 0;
-        if (!sec.hidden) i18nRefresh(grid);
-      }
-      renderSeasonal();
 
       /* ---------- Search ---------- */
       var searchEl = document.getElementById("search");
@@ -3884,9 +3094,6 @@
           buildCatGrids();
           if (activeLang) render();
           renderPubList();
-          renderSeasonal();
-          renderWeekBest();
-          loadMostShared();
           fillMakerCaps();
           refreshNotifUI();
         }, function () { /* offline / rules: built-in captions still work */ });
@@ -5206,101 +4413,6 @@
             { copies: fbInc(1), text: String(cap.t).slice(0, 140), cat: cap.c }, { merge: true }
           ).catch(noop);
         } catch (e) {}
-      }
-
-      /* ============================================================
-         Voting — "সপ্তাহের সেরা" (Best of the week)
-         One vote per visitor per caption, remembered on this phone
-         (localStorage). Votes are tallied per Dhaka week (Monday start)
-         in caption_votes/<weekKey>: { counts: { capId: n } }.
-         ============================================================ */
-      function dhakaWeekKey() {
-        var p = dhakaDateKey().split("-");
-        var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
-        var diff = (dt.getUTCDay() + 6) % 7;   /* days since Monday */
-        dt.setUTCDate(dt.getUTCDate() - diff);
-        function q2(x) { return (x < 10 ? "0" : "") + x; }
-        return dt.getUTCFullYear() + "-" + q2(dt.getUTCMonth() + 1) + "-" + q2(dt.getUTCDate());
-      }
-      var MY_VOTES = {};
-      try { MY_VOTES = JSON.parse(localStorage.getItem("stcap-votes-v1") || "{}") || {}; } catch (e) { MY_VOTES = {}; }
-      function saveMyVotes() { try { localStorage.setItem("stcap-votes-v1", JSON.stringify(MY_VOTES)); } catch (e) {} }
-      function hasVoted(id) { return typeof MY_VOTES !== "undefined" && !!MY_VOTES[id]; }
-      var WEEK_VOTES = {};   /* capId -> votes this week (live from Firestore) */
-      function voteCount(id) { return typeof WEEK_VOTES !== "undefined" ? (+WEEK_VOTES[id] || 0) : 0; }
-      function voteLabel(id, en) {
-        var n = voteCount(id);
-        return n > 0 ? "(" + (en ? String(n) : bn(n)) + ")" : "";
-      }
-      function paintVoteCounts() {
-        Array.prototype.forEach.call(document.querySelectorAll("[data-vote-num]"), function (el) {
-          var id = el.getAttribute("data-vote-num");
-          var cap = findCapById(id);
-          el.textContent = voteLabel(id, cap ? cap.lang === "en" : false);
-        });
-        Array.prototype.forEach.call(document.querySelectorAll("[data-vote-for]"), function (el) {
-          el.setAttribute("aria-pressed", hasVoted(el.getAttribute("data-vote-for")) ? "true" : "false");
-        });
-      }
-      function castVote(cap, btn) {
-        var en = cap.lang === "en";
-        if (hasVoted(cap.id)) {
-          showToast(en ? "You already voted for this caption" : "আপনি এই ক্যাপশনে আগেই ভোট দিয়েছেন");
-          return;
-        }
-        MY_VOTES[cap.id] = dhakaWeekKey();
-        saveMyVotes();
-        WEEK_VOTES[cap.id] = voteCount(cap.id) + 1;   /* optimistic */
-        if (btn) btn.setAttribute("aria-pressed", "true");
-        paintVoteCounts();
-        renderWeekBest();
-        showToast(en ? "Vote counted — thank you!" : "ভোট গণনা হয়েছে — ধন্যবাদ! ❤️");
-        if (!db) return;
-        try {
-          var ref = db.collection("caption_votes").doc(dhakaWeekKey());
-          var upd = {};
-          upd["counts." + cap.id] = fbInc(1);
-          ref.update(upd).catch(function () {
-            return ref.set({ week: dhakaWeekKey(), counts: {} }, { merge: true }).then(function () { return ref.update(upd); });
-          }).catch(noop);
-        } catch (e) {}
-      }
-      if (db) {
-        try {
-          db.collection("caption_votes").doc(dhakaWeekKey()).onSnapshot(function (doc) {
-            var d = (doc.exists && doc.data()) || {};
-            WEEK_VOTES = d.counts || {};
-            paintVoteCounts();
-            renderWeekBest();
-          }, noop);
-        } catch (e) {}
-      }
-      function renderWeekBest() {
-        var sec = document.getElementById("week-section");
-        var grid = document.getElementById("week-grid");
-        if (!sec || !grid) return;
-        var rows = Object.keys(WEEK_VOTES).map(function (id) { return { id: id, n: +WEEK_VOTES[id] || 0 }; })
-          .filter(function (r) { return r.n > 0; })
-          .sort(function (a, b) { return b.n - a.n; })
-          .slice(0, 3);
-        grid.innerHTML = "";
-        var shown = 0;
-        rows.forEach(function (r) {
-          var cap = findCapById(r.id);
-          if (!cap || !catById[cap.c]) return;
-          var wrap = document.createElement("div");
-          var badge = document.createElement("span");
-          badge.className = "rank-badge";
-          badge.textContent = (shown === 0 ? "🥇 " : shown === 1 ? "🥈 " : "🥉 ") + bn(r.n) + " ভোট";
-          var card = buildCard(cap);
-          card.id = "week-" + cap.id;
-          wrap.appendChild(badge);
-          wrap.appendChild(card);
-          grid.appendChild(wrap);
-          shown++;
-        });
-        sec.hidden = shown === 0;
-        if (shown) i18nRefresh(grid);
       }
 
       /* ============================================================
@@ -6788,8 +5900,7 @@
       drawMakerPreview();
 
       /* ============================================================
-         NEW TOOLS PACK — generator, greeting,
-         search trends, my collection.
+         NEW TOOLS PACK — generator, my collection.
          Everything is built from the site's own captions only.
          Generated / suggested captions are for the visitor's own
          use; nothing here publishes anything publicly — publishing
@@ -6966,100 +6077,6 @@
       if (genAgainBtn) genAgainBtn.addEventListener("click", genGenerate);
       if (genTopicEl) genTopicEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); genGenerate(); } });
 
-      /* ---------- (3) Greeting by time of day (Dhaka) ---------- */
-      function dhakaHour() {
-        try {
-          var h = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dhaka", hour: "numeric", hour12: false }).format(new Date());
-          return parseInt(h, 10) % 24;
-        } catch (e) { return new Date().getHours(); }
-      }
-      (function renderGreeting() {
-        var sec = document.getElementById("greet-section");
-        var cardBox = document.getElementById("greet-card");
-        if (!sec || !cardBox) return;
-        var h = dhakaHour(), per;
-        if (h >= 5 && h < 12) per = { head: "শুভ সকাল", kw: "শুভ সকাল", sub: "সকালের শুভেচ্ছা ক্যাপশন — কপি করে প্রিয়জনকে পাঠিয়ে দিন।" };
-        else if (h >= 12 && h < 17) per = { head: "আজকের শুভেচ্ছা", kw: "", sub: "দিনের এই সময়ের জন্য বেছে নেওয়া শুভেচ্ছা ক্যাপশন।" };
-        else if (h >= 17 && h < 21) per = { head: "শুভ সন্ধ্যা", kw: "শুভ সন্ধ্যা", sub: "সন্ধ্যার শুভেচ্ছা ক্যাপশন — কপি করে প্রিয়জনকে পাঠিয়ে দিন।" };
-        else per = { head: "শুভ রাত্রি", kw: "শুভ রাত্রি", sub: "রাতের শুভেচ্ছা ক্যাপশন — কপি করে প্রিয়জনকে পাঠিয়ে দিন।" };
-        var pool = capsForLang("bn").filter(function (c) { return c.c === "greetings"; });
-        if (!pool.length) return;
-        var pick = null;
-        if (per.kw) {
-          for (var i = 0; i < pool.length; i++) { if (pool[i].t.indexOf(per.kw) > -1) { pick = pool[i]; break; } }
-        }
-        if (!pick) {
-          var kp = dhakaDateKey().split("-");
-          var dayNum = Math.floor(Date.UTC(+kp[0], +kp[1] - 1, +kp[2]) / 86400000);
-          pick = pool[dayNum % pool.length];
-        }
-        var gh = document.getElementById("greet-h");
-        if (gh) gh.textContent = per.head;
-        var gs = document.getElementById("greet-sub");
-        if (gs) gs.textContent = per.sub;
-        var gp = document.getElementById("greet-pill");
-        if (gp) gp.textContent = per.head;
-        var card = buildCard(pick);
-        card.id = "greet-" + pick.id;
-        cardBox.appendChild(card);
-        sec.hidden = false;
-        if (typeof i18nRefresh === "function") i18nRefresh(sec);
-      })();
-
-      /* ---------- (5) Search trends — real search counts (Firestore) ---------- */
-      function searchHash(s) {
-        var h = 0;
-        for (var i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) | 0; }
-        return Math.abs(h).toString(36);
-      }
-      function trackSearchTerm(q) {
-        if (!db) return;
-        q = String(q || "").trim().toLowerCase();
-        if (q.length < 2 || q.length > 40) return;
-        try {
-          db.collection("caption_searches").doc("t_" + searchHash(q)).set(
-            { term: q, count: fbInc(1), updatedAt: serverTs() }, { merge: true }
-          ).catch(noop);
-        } catch (e) {}
-      }
-      (function loadSearchTrends() {
-        if (!db) return;
-        try {
-          db.collection("caption_searches").orderBy("count", "desc").limit(8).get().then(function (snap) {
-            var terms = [];
-            snap.forEach(function (doc) {
-              var d = doc.data() || {};
-              if (d.term && (+d.count || 0) > 0) terms.push({ term: String(d.term), count: +d.count });
-            });
-            if (!terms.length) return;
-            var sec = document.getElementById("strend-section");
-            var box = document.getElementById("strend-terms");
-            if (!sec || !box) return;
-            box.innerHTML = "";
-            terms.forEach(function (t) {
-              var b = document.createElement("button");
-              b.type = "button";
-              b.className = "chip";
-              b.appendChild(document.createTextNode(t.term + " "));
-              var cnt = document.createElement("span");
-              cnt.className = "cnt";
-              cnt.textContent = "· " + bn(t.count) + " বার";
-              b.appendChild(cnt);
-              b.addEventListener("click", function () {
-                searchEl.value = t.term;
-                query = t.term;
-                render();
-                var rl = document.getElementById("result-line");
-                if (rl) rl.scrollIntoView({ behavior: "smooth", block: "start" });
-              });
-              box.appendChild(b);
-            });
-            sec.hidden = false;
-            if (typeof i18nRefresh === "function") i18nRefresh(sec);
-          }, noop);
-        } catch (e) {}
-      })();
-
       /* ---------- (6) My collection — section rendering ---------- */
       var collNameEl = document.getElementById("coll-name");
       var collGridEl = document.getElementById("coll-grid");
@@ -7104,8 +6121,7 @@
       /* ============================================================
          Notifications — in-site bell. New captions published by the
          admin after the visitor's last look show a red badge on the
-         bell and a "নতুন ক্যাপশন এসেছে!" section on the home page.
-         Opening the bell marks everything as seen. "ফলো করুন" is a
+         bell. Opening the bell marks everything as seen. "ফলো করুন" is a
          remembered preference on this phone (localStorage).
          ============================================================ */
       var NOTIF = { follow: false, lastSeen: 0 };
@@ -7129,7 +6145,7 @@
       }
       function paintFollowBtns() {
         var on = NOTIF.follow;
-        [["follow-btn", "follow-note"], ["new-follow-btn", null]].forEach(function (pair) {
+        [["follow-btn", "follow-note"]].forEach(function (pair) {
           var b = document.getElementById(pair[0]);
           if (!b) return;
           b.textContent = on ? "✓ ফলো করেছেন — নোটিফিকেশন চালু আছে" : (pair[0] === "follow-btn" ? "🔔 ফলো করুন — নোটিফিকেশন চালু করুন" : "🔔 ফলো করুন — নতুন ক্যাপশন এলেই জানতে পারবেন");
@@ -7141,8 +6157,6 @@
               : "ফলো করলে নতুন ক্যাপশন এলেই এই ঘণ্টায় লাল ব্যাজে জানতে পারবেন।";
           }
         });
-        var row = document.getElementById("new-follow-row");
-        if (row) row.hidden = on;
       }
       function toggleFollow() {
         NOTIF.follow = !NOTIF.follow;
@@ -7208,21 +6222,6 @@
           });
           list.appendChild(item);
         });
-        /* Home "নতুন ক্যাপশন এসেছে!" section */
-        var sec = document.getElementById("new-section");
-        var grid = document.getElementById("new-grid");
-        if (sec && grid) {
-          grid.innerHTML = "";
-          unseen.slice(0, 4).forEach(function (cap) {
-            if (!catById[cap.c]) return;
-            var card = buildCard(cap);
-            card.id = "new-" + cap.id;
-            grid.appendChild(card);
-          });
-          sec.hidden = grid.children.length === 0;
-          document.getElementById("new-pill").textContent = bn(unseen.length) + "টি নতুন";
-          if (!sec.hidden) i18nRefresh(grid);
-        }
         paintFollowBtns();
         i18nRefresh(list);
       }
@@ -7247,23 +6246,17 @@
         if (!bellPanel.hidden) { bellPanel.hidden = true; bellBtn.setAttribute("aria-expanded", "false"); }
       });
       document.getElementById("follow-btn").addEventListener("click", toggleFollow);
-      document.getElementById("new-follow-btn").addEventListener("click", toggleFollow);
       paintFollowBtns();
 
       /* ============================================================
-         Batch B — four more tools, all working from the site's own
+         Batch B — two more tools, all working from the site's own
          captions:
-         1) সবচেয়ে বেশি শেয়ার — real share counts (caption_capstats
-            "shares", incremented by every card share tap) ranked on
-            the home page.
-         2) এডমিনের পছন্দ — the admin picks one caption in
-            caption_config/pick; it shows on the home page.
-         3) ডার্ক মোড — manual light/dark toggle, saved on this phone.
-         4) ফন্ট স্টাইল — bold / handwriting / decorative fonts for
+         1) ডার্ক মোড — manual light/dark toggle, saved on this phone.
+         2) ফন্ট স্টাইল — bold / handwriting / decorative fonts for
             downloaded caption images (card images + status maker).
          ============================================================ */
 
-      /* ---------- 4) Dark mode toggle ---------- */
+      /* ---------- 1) Dark mode toggle ---------- */
       var THEME_ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
       var THEME_ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.3 17.7-1.4 1.4"/><path d="m19.1 4.9-1.4 1.4"/></svg>';
       function themeIsDark() {
@@ -7291,7 +6284,7 @@
       });
       paintThemeBtn();
 
-      /* ---------- 5) Font styles for downloaded images ---------- */
+      /* ---------- 2) Font styles for downloaded images ---------- */
       var IMG_FONT = "bold";   /* bold | hand | deco */
       try {
         var savedFont = localStorage.getItem("stcap-font");
@@ -7321,7 +6314,9 @@
       });
       paintFontSeg();
 
-      /* ---------- 1) Most-shared leaderboard ---------- */
+      /* Share counts (kept): every card share tap still records one
+         share in caption_capstats (the home leaderboard that read
+         these counts is removed). ---------- */
       function trackShare(cap) {
         if (!db || !cap) return;
         try {
@@ -7330,67 +6325,8 @@
           ).catch(noop);
         } catch (e) {}
       }
-      function renderMostShared(rows) {
-        var sec = document.getElementById("shared-section");
-        var grid = document.getElementById("shared-grid");
-        if (!sec || !grid) return;
-        grid.innerHTML = "";
-        var shown = 0;
-        rows.forEach(function (r) {
-          if (shown >= 5) return;
-          var wrap = document.createElement("div");
-          var badge = document.createElement("span");
-          badge.className = "rank-badge";
-          badge.textContent = (shown === 0 ? "🥇 " : shown === 1 ? "🥈 " : shown === 2 ? "🥉 " : "🔥 ") + bn(r.n) + " শেয়ার";
-          var card = buildCard(r.cap);
-          card.id = "shared-" + r.cap.id;
-          wrap.appendChild(badge);
-          wrap.appendChild(card);
-          grid.appendChild(wrap);
-          shown++;
-        });
-        sec.hidden = shown === 0;
-        if (shown) i18nRefresh(grid);
-      }
-      function loadMostShared() {
-        if (!db) return;
-        db.collection("caption_capstats").orderBy("shares", "desc").limit(40).get().then(function (snap) {
-          var rows = [];
-          snap.forEach(function (doc) {
-            var d = doc.data() || {};
-            var n = +d.shares || 0;
-            if (n <= 0) return;
-            var cap = findCapById(doc.id);
-            if (cap && catById[cap.c]) rows.push({ cap: cap, n: n });
-          });
-          rows.sort(function (a, b) { return b.n - a.n; });
-          renderMostShared(rows);
-        }, noop);
-      }
-      loadMostShared();
-
       /* ---------- 3) Admin's pick ---------- */
       var PICK_CFG = { capId: "", text: "", cat: "", lang: "bn" };
-      function renderAdminPick() {
-        var sec = document.getElementById("pick-section");
-        var grid = document.getElementById("pick-grid");
-        if (!sec || !grid) return;
-        if (!PICK_CFG.text) { sec.hidden = true; return; }
-        var cap = PICK_CFG.capId ? findCapById(PICK_CFG.capId) : null;
-        if (!cap) {
-          cap = {
-            id: "adminpick", t: PICK_CFG.text,
-            c: catById[PICK_CFG.cat] ? PICK_CFG.cat : "bio",
-            lang: PICK_CFG.lang || "bn"
-          };
-        }
-        grid.innerHTML = "";
-        var card = buildCard(cap);
-        card.id = "pick-card";
-        grid.appendChild(card);
-        sec.hidden = false;
-        i18nRefresh(grid);
-      }
       function paintPickAdmin() {
         var cur = document.getElementById("pick-current");
         if (cur) cur.textContent = PICK_CFG.text
@@ -7444,7 +6380,6 @@
               cat: d.cat ? String(d.cat) : "",
               lang: d.lang ? String(d.lang) : "bn"
             };
-            renderAdminPick();
             paintPickAdmin();
           }, noop);
         } catch (e) {}
