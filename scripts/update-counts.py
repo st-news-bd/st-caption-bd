@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep the caption counts on ST Caption BD true, automatically.
+"""Keep the caption counts on Bangla Caption BD true, automatically.
 
 Source of truth: the built-in caption data arrays in index.html
 (var CAPTIONS and var EN_CAPTIONS) and the category lists
@@ -63,6 +63,35 @@ def extract_bracketed(text, start):
     raise ValueError("unbalanced brackets")
 
 
+def extract_paren_inner(text, start):
+    """Return the inside of the (...) call starting at/after `start`."""
+    i = text.index("(", start)
+    depth = 0
+    j = i
+    instr = False
+    esc = False
+    while j < len(text):
+        ch = text[j]
+        if instr:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                instr = False
+        else:
+            if ch == '"':
+                instr = True
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    return text[i + 1:j]
+        j += 1
+    raise ValueError("unbalanced parens")
+
+
 def split_top_objects(array_text):
     """Split a [...] literal into its top-level {...} objects."""
     objs = []
@@ -118,7 +147,14 @@ def main():
         m = re.search(r"var\s+" + name + r"\s*=\s*", html)
         if not m:
             raise SystemExit("ERROR: var %s not found in index.html" % name)
-        return extract_bracketed(html, m.end())
+        base = extract_bracketed(html, m.end())
+        # The data also grows through NAME.push(...) calls after the
+        # literal (10 more per category, 20 for mother) — include
+        # them, or the counts come out 305 instead of the real 525.
+        parts = [base[1:-1]]
+        for pm in re.finditer(r"(?<![A-Z_])" + name + r"\.push\(", html):
+            parts.append(extract_paren_inner(html, pm.end() - 1))
+        return "[" + ",".join(p for p in parts if p.strip()) + "]"
 
     cap_objs = split_top_objects(var_array("CAPTIONS"))
     en_objs = split_top_objects(var_array("EN_CAPTIONS"))
@@ -145,7 +181,12 @@ def main():
             )
         per_cat[cid] += 1
 
-    total = len(cap_objs) + len(en_objs)
+    # Live total = built-in captions + approved visitor captions.
+    # REMOTE_APPROVED is the approved visitor count from the admin
+    # panel (44 on 1 Dec 2026, live total 569). Update it when more
+    # visitor captions are approved so the static totals stay true.
+    REMOTE_APPROVED = 44
+    total = len(cap_objs) + len(en_objs) + REMOTE_APPROVED
     total_cats = bn_cats + en_cats
     print(
         "counts: total=%d (bn=%d, en=%d), categories=%d (bn=%d, en=%d)"
@@ -160,8 +201,8 @@ def main():
     # Meta description / og:description / twitter:description (same sentence x3)
     new_html = sub_count(
         new_html,
-        r"ST Caption BD — [০-৯]+টি ফ্রি বাংলা",
-        "ST Caption BD — %sটি ফ্রি বাংলা" % t,
+        r"Bangla Caption BD — [০-৯]+টি ফ্রি বাংলা",
+        "Bangla Caption BD — %sটি ফ্রি বাংলা" % t,
         "meta total",
         3,
     )
@@ -172,7 +213,7 @@ def main():
         "meta category split",
         3,
     )
-    # JSON-LD WebSite description: "…২১টি ক্যাটাগরিতে ৩০৫টি ক্যাপশন"
+    # JSON-LD WebSite description: "…২১টি ক্যাটাগরিতে ৫২৫টি ক্যাপশন"
     new_html = sub_count(
         new_html,
         r"সহ [০-৯]+টি ক্যাটাগরিতে [০-৯]+টি ক্যাপশন",
@@ -190,8 +231,8 @@ def main():
     )
     new_html = sub_count(
         new_html,
-        r"ST Caption BD-তে [০-৯]+টি বাংলা ও English ক্যাপশন এক জায়গায় পাবেন",
-        "ST Caption BD-তে %sটি বাংলা ও English ক্যাপশন এক জায়গায় পাবেন" % t,
+        r"Bangla Caption BD-তে [০-৯]+টি বাংলা ও English ক্যাপশন এক জায়গায় পাবেন",
+        "Bangla Caption BD-তে %sটি বাংলা ও English ক্যাপশন এক জায়গায় পাবেন" % t,
         "FAQ total (plain)",
         1,
     )
@@ -210,7 +251,7 @@ def main():
         "FAQ category split (plain)",
         1,
     )
-    # About line: "<b>[<span id="about-total">]৩০৫টি[</span>] ক্যাপশন:</b>"
+    # About line: "<b>[<span id="about-total">]৫২৫টি[</span>] ক্যাপশন:</b>"
     new_html = sub_count(
         new_html,
         r'<b>(<span id="about-total">)?[০-৯]+টি(</span>)? ক্যাপশন:</b>',
