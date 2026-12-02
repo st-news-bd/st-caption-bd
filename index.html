@@ -388,6 +388,65 @@
       .theme-btn:active { transform: scale(.93); }
       @media (max-width: 480px) { .theme-btn { width: 34px; height: 34px; } .theme-btn svg { width: 17px; height: 17px; } }
 
+      /* ---------- Language switcher + share row: missing size rules ----------
+         These two had no CSS of their own, so their SVGs rendered at the
+         browser default size and filled the screen. */
+      .lang-wrap { position: relative; flex: none; }
+      .lang-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        height: 38px; padding: 0 12px; border-radius: 999px;
+        background: var(--card); border: 1.5px solid var(--line); color: var(--ink);
+        font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow);
+      }
+      .lang-btn svg { width: 18px; height: 18px; flex: none; }
+      .lang-btn .lang-chev { width: 14px; height: 14px; }
+      .lang-btn:active { transform: scale(.96); }
+      .lang-label-short { display: none; }
+      @media (max-width: 480px) {
+        .lang-btn { height: 34px; padding: 0 10px; font-size: 13px; }
+        .lang-btn svg { width: 17px; height: 17px; }
+        .lang-label-full { display: none; }
+        .lang-label-short { display: inline; }
+      }
+      .lang-panel {
+        position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 60;
+        min-width: 220px; max-width: calc(100vw - 32px);
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 10px;
+      }
+      .lang-panel-h { font-size: 14px; font-weight: 700; color: var(--ink); padding: 4px 8px 8px; }
+      .lang-panel-cur { display: block; font-size: 12px; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
+      .lang-opt {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        width: 100%; text-align: start;
+        padding: 9px 10px; border: 0; border-radius: 9px; background: transparent;
+        color: var(--ink); font-size: 14px; cursor: pointer;
+      }
+      .lang-opt:hover { background: var(--bg-soft); }
+      .lang-opt[aria-checked="true"] { font-weight: 700; color: var(--accent); }
+      .lang-opt .lang-check { visibility: hidden; flex: none; display: inline-flex; }
+      .lang-opt[aria-checked="true"] .lang-check { visibility: visible; }
+
+      /* ---------- Share row under each caption ---------- */
+      .share-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .share-label { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--ink-soft); }
+      .circle-btn {
+        width: 38px; height: 38px; border-radius: 50%; flex: none; padding: 0; border: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        color: #fff; cursor: pointer; text-decoration: none;
+      }
+      .circle-btn svg { width: 20px; height: 20px; }
+      .circle-btn.fb { background: #1877f2; }
+      .circle-btn.wa { background: #25d366; }
+      .circle-btn.x { background: #111111; }
+      .circle-btn:active { transform: scale(.93); }
+      .btn-copy-big {
+        height: 38px; padding: 0 16px; border-radius: 999px; border: 0;
+        background: #2563eb; color: #fff; font-size: 13px; font-weight: 700;
+        letter-spacing: .05em; cursor: pointer;
+      }
+      .btn-copy-big:active { transform: scale(.96); }
+
       /* ---------- Tools zone divider (captions first, tools below) ---------- */
       .zone-divider { margin-top: 54px; border-top: 2px solid var(--line); padding-top: 26px; }
       .zone-h {
