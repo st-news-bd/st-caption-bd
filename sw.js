@@ -2,15 +2,15 @@
    Basic offline cache: the app shell is cached on first visit,
    pages are network-first so fresh captions always win,
    and static files are served cache-first. */
-var CACHE_NAME = "st-caption-bd-v2";
+var CACHE_NAME = "st-caption-bd-v3";
 var APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/icon-192.png",
-  "./assets/logo-512.png",
-  "./assets/logo-180.png",
-  "./assets/hero-banner.jpg"
+  "./assets/icon-192.png?v=2",
+  "./assets/logo-512.png?v=2",
+  "./assets/logo-180.png?v=2",
+  "./assets/hero-banner.jpg?v=2"
 ];
 
 self.addEventListener("install", function (event) {
