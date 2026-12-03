@@ -535,6 +535,21 @@
       /* Safety net: any icon inside a button stays small. More specific
          rules above (e.g. .circle-btn svg 20px) still win. */
       button svg { width: 18px; height: 18px; }
+
+      /* ---------- Caption photo sizes (fix 2026-12-03) ----------
+         Caption photos had no size rule at all, so they showed at
+         full natural size. Small preview on the page; the Download
+         Image button still saves the full-size photo. */
+      .cap-img {
+        display: block; width: 100%; max-width: 340px; height: auto;
+        max-height: 260px; object-fit: cover; border-radius: 12px;
+        margin: 10px auto;
+      }
+      .pend-img {
+        display: block; width: 100%; max-width: 340px; height: auto;
+        max-height: 260px; object-fit: cover; border-radius: 12px;
+        margin: 10px auto;
+      }
     </style>
     <script>
       /* Apply the visitor's saved dark/light choice before first paint. */
